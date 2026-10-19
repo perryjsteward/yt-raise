@@ -1,0 +1,56 @@
+name: Yellowtail Raise assets
+
+# The .pptx must look like the HTML deck it is drawn from, slide for slide, and each .docx must carry its
+# markdown. Builds the pack and a filled client (the kickoff-prep output), then compares them
+# (build_assets.py visual-check). The side-by-sides are uploaded when it fails.
+on:
+  push:
+    branches: [main]
+    paths: ['assets/**', 'scripts/**', 'tests/**', '.github/workflows/assets.yml']
+  pull_request:
+    paths: ['assets/**', 'scripts/**', 'tests/**', '.github/workflows/assets.yml']
+
+concurrency:
+  group: yt-raise-assets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-check:
+    name: Decks and documents match their HTML
+    runs-on: ubuntu-latest
+    env:
+      SCRIPT: scripts/build_assets.py
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python packages
+        run: pip install python-pptx python-docx pillow pymupdf
+
+      - name: LibreOffice
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libreoffice-impress libreoffice-writer
+
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs; the runner's Chrome is used as is.
+      - name: Let Chrome sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Build the pack and a filled client
+        run: |
+          WS="$RUNNER_TEMP/ws"; mkdir -p "$WS"
+          python "$SCRIPT" --workspace "$WS" build
+          python "$SCRIPT" --workspace "$WS" fill kickoff-deck --values tests/heatloop.json
+          python "$SCRIPT" --workspace "$WS" fill proposal-template --values tests/heatloop.json
+
+      - name: Visual check
+        run: python "$SCRIPT" --workspace "$RUNNER_TEMP/ws" visual-check
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-raise-visual-check
+          path: ${{ runner.temp }}/ws/yt-raise-assets/_check

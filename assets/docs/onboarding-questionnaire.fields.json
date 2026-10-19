@@ -1,0 +1,325 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}}; label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "company_legal_name_country": {
+      "description": "Pre-filled answer to 'Company legal name and registered country', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "website": {
+      "description": "Pre-filled answer to 'Website', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "one_liner": {
+      "description": "Pre-filled answer to 'What you do, in one sentence a non-expert would understand', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "customer": {
+      "description": "Pre-filled answer to 'Who your customer is, and who pays', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "business_model": {
+      "description": "Pre-filled answer to 'Business model (e.g. SaaS subscription, marketplace take rate)', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "founded_headcount": {
+      "description": "Pre-filled answer to 'Founded (year) and headcount today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "competitors": {
+      "description": "Pre-filled answer to 'Your three closest competitors, and why you win', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "round_size": {
+      "description": "Pre-filled answer to 'Round size and currency', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "instrument": {
+      "description": "Pre-filled answer to 'Instrument (priced equity, SAFE, convertible note, not decided)', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "valuation": {
+      "description": "Pre-filled answer to 'Valuation expectation or cap, if you have one', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "lead": {
+      "description": "Pre-filled answer to 'Do you have a lead? If yes, who and for how much?', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "committed_so_far": {
+      "description": "Pre-filled answer to 'Amount already committed, and from whom', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "cheque_range": {
+      "description": "Pre-filled answer to 'Smallest and largest cheque you'd accept from one investor', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "target_close": {
+      "description": "Pre-filled answer to 'Target close date', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "runway_months": {
+      "description": "Pre-filled answer to 'Months of runway today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "use_of_funds": {
+      "description": "Pre-filled answer to 'What the money is for (top three uses) and the milestone it gets you to', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "revenue_now": {
+      "description": "Pre-filled answer to 'Revenue (MRR or ARR) today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "revenue_6m_ago": {
+      "description": "Pre-filled answer to 'Revenue (MRR or ARR) six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "customers_now": {
+      "description": "Pre-filled answer to 'Paying customers today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "customers_6m_ago": {
+      "description": "Pre-filled answer to 'Paying customers six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "growth_now": {
+      "description": "Pre-filled answer to 'Growth rate (month on month) today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "growth_6m_ago": {
+      "description": "Pre-filled answer to 'Growth rate (month on month) six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "gross_margin_now": {
+      "description": "Pre-filled answer to 'Gross margin today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "gross_margin_6m_ago": {
+      "description": "Pre-filled answer to 'Gross margin six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "retention_now": {
+      "description": "Pre-filled answer to 'Net revenue retention or churn today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "retention_6m_ago": {
+      "description": "Pre-filled answer to 'Net revenue retention or churn six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "burn_now": {
+      "description": "Pre-filled answer to 'Monthly burn today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "burn_6m_ago": {
+      "description": "Pre-filled answer to 'Monthly burn six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "pipeline_now": {
+      "description": "Pre-filled answer to 'Pipeline or pilots (number and value) today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "pipeline_6m_ago": {
+      "description": "Pre-filled answer to 'Pipeline or pilots (number and value) six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "other_metric_now": {
+      "description": "Pre-filled answer to 'Any other number investors always ask you about today', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "other_metric_6m_ago": {
+      "description": "Pre-filled answer to 'Any other number investors always ask you about six months ago', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "founders": {
+      "description": "Pre-filled answer to 'Founders: name, role, LinkedIn, and one line on why each is right for this', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "key_hires": {
+      "description": "Pre-filled answer to 'Key hires in the last 12 months', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "planned_hires": {
+      "description": "Pre-filled answer to 'Hires the round will fund', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "advisors_board": {
+      "description": "Pre-filled answer to 'Advisors or board members investors should know about', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "previous_rounds": {
+      "description": "Pre-filled answer to 'Previous rounds: date, amount, instrument, lead', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "current_investors": {
+      "description": "Pre-filled answer to 'Current investors and roughly what they hold', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "existing_investors_in_round": {
+      "description": "Pre-filled answer to 'Will existing investors take part in this round? How much?', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "founder_ownership": {
+      "description": "Pre-filled answer to 'Founder ownership today (combined)', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "cap_table_notes": {
+      "description": "Pre-filled answer to 'Anything unusual investors will spot in the cap table', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "do_not_contact": {
+      "description": "Pre-filled answer to 'Investors we must not contact, and why', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "dream_investors": {
+      "description": "Pre-filled answer to 'Your dream investors, if any', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "preferred_investor_types": {
+      "description": "Pre-filled answer to 'Investor types you'd prefer (VC, angels, corporate, family office)', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "avoid_investor_types": {
+      "description": "Pre-filled answer to 'Investor types to avoid', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "investor_geographies": {
+      "description": "Pre-filled answer to 'Geographies you'll consider for investors', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "investor_feedback": {
+      "description": "Pre-filled answer to 'Feedback investors have already given you', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "deck_link": {
+      "description": "Pre-filled answer to 'Pitch deck (latest): link', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "teaser_link": {
+      "description": "Pre-filled answer to 'Teaser or one-pager: link', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "model_link": {
+      "description": "Pre-filled answer to 'Financial model: link', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "data_room_link": {
+      "description": "Pre-filled answer to 'Data room: link', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "demo_link": {
+      "description": "Pre-filled answer to 'Product demo or video: link', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "press_link": {
+      "description": "Pre-filled answer to 'Press, awards, customer case studies: link', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "outreach_from": {
+      "description": "Pre-filled answer to 'Should outreach come from your inbox or from Jack on your behalf?', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "outreach_inbox": {
+      "description": "Pre-filled answer to 'If from your inbox: the address, and who can grant access', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "investor_booking_link": {
+      "description": "Pre-filled answer to 'Your Calendly (or other booking) link for investor calls', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "call_taker": {
+      "description": "Pre-filled answer to 'Who takes investor calls from your side', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "no_call_times": {
+      "description": "Pre-filled answer to 'Times you can never take calls', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "email_signature": {
+      "description": "Pre-filled answer to 'Email signature to use', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "words_to_avoid": {
+      "description": "Pre-filled answer to 'Words or claims we must never use in outreach', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "best_contact": {
+      "description": "Pre-filled answer to 'Best way to reach you quickly (we use email by default)', only from what the founder already told you; leave it out to let the founder answer.",
+      "label": "",
+      "optional": true
+    },
+    "voice_emails": {
+      "description": "Leave blank: the founder pastes or forwards two or three emails they wrote.",
+      "label": "",
+      "optional": true
+    },
+    "voice_avoid": {
+      "description": "Words or phrases the founder says don't sound like them; usually left for the founder.",
+      "label": "",
+      "optional": true
+    },
+    "outreach_approver": {
+      "description": "Who on the founder's side approves outreach before it is sent, if already agreed.",
+      "label": "",
+      "optional": true
+    }
+  }
+}

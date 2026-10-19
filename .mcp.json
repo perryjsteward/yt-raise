@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "yellowtail": {
+      "type": "http",
+      "url": "https://www.yellowtail.club/api/mcp/admin?toolsets=catalog,tenancy,pipelines,enrichment,sales"
+    }
+  }
+}

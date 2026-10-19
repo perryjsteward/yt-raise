@@ -1,0 +1,797 @@
+<title>Yellowtail Raise Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Playfair+Display:ital,wght@1,400..600&display=swap">
+<style>
+/* Layout: sticky stage rail on the left, one reading column; diagram up top, each stage a collapsible SOP block with its asset placeholders. */
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --surface-2:#F2F0E9; --fg:#121210; --muted:#5E5B53;
+  --line:#E4E1D7; --dash:#B9B5A8; --brand:#F7C323; --brand-ink:#8A6500; --on-brand:#121210;
+  --ready:#1F7A4D; --ready-bg:#E3F2E9; --todo:#8A6500; --todo-bg:#FBF1D2;
+  --f-body:'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono:'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-display:'Playfair Display', Georgia, serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0B0B0A; --surface:#141412; --surface-2:#1C1B18; --fg:#F2F0EA; --muted:#A9A69C;
+  --line:#2B2A26; --dash:#4A4840; --brand:#F7C323; --brand-ink:#F7C323; --on-brand:#121210;
+  --ready:#6FD3A0; --ready-bg:#16291F; --todo:#F7C323; --todo-bg:#2A2410; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0B0B0A; --surface:#141412; --surface-2:#1C1B18; --fg:#F2F0EA; --muted:#A9A69C;
+  --line:#2B2A26; --dash:#4A4840; --brand:#F7C323; --brand-ink:#F7C323; --on-brand:#121210;
+  --ready:#6FD3A0; --ready-bg:#16291F; --todo:#F7C323; --todo-bg:#2A2410; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.logo i{width:18px;height:18px;border-radius:5px;background:var(--brand);display:block}
+.logo span{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top .grow{flex:1}
+.btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--dash)}
+.btn svg{width:15px;height:15px}
+
+/* shell */
+.shell{max-width:1180px;margin:0 auto;padding-inline:20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+.rail{position:sticky;top:76px;align-self:start;padding-block:40px;max-height:calc(100vh - 80px);overflow:auto}
+.rail p{margin-bottom:10px}
+.rail ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.rail a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--muted)}
+.rail a b{font-family:var(--f-mono);font-weight:400;font-size:12px;min-width:26px;padding-top:2px}
+.rail a:hover{background:var(--surface-2);color:var(--fg)}
+.rail a.on{background:var(--surface-2);color:var(--fg)}
+.rail a.on b{color:var(--brand-ink)}
+main{min-width:0;padding-block:40px 120px;max-width:820px}
+.chips{display:none}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:14px;padding-bottom:28px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.025em}
+.hero h1 em{font-family:var(--f-display);font-weight:500;color:var(--brand-ink)}
+.hero .lede{font-size:18px;color:var(--muted);max-width:62ch}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:8px 0 48px}
+.glance div{padding:16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.glance div:first-child{border-left:none}
+.glance strong{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.glance span{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* diagram */
+.block-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.block-title h2{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.block-title p{font-size:14px;color:var(--muted)}
+.flow{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:18px;margin-bottom:56px}
+.row{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.node{flex:1 1 120px;min-width:0;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s}
+.node:hover{border-color:var(--brand)}
+.node small{font-family:var(--f-mono);font-size:11px;color:var(--brand-ink);letter-spacing:.06em}
+.node span{font-size:14px;font-weight:600;line-height:1.3}
+.node.free{border-style:dashed}
+.arrow{align-self:center;color:var(--dash);font-family:var(--f-mono);font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lane{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.lane.a{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.lane.a .node{background:color-mix(in srgb,var(--bg) 8%,var(--fg));border-color:color-mix(in srgb,var(--bg) 20%,var(--fg));color:var(--bg)}
+.lane.a .node small{color:var(--brand)}
+.lane.a .arrow{color:color-mix(in srgb,var(--bg) 45%,var(--fg))}
+.lane.b{background:var(--surface-2)}
+.lane-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lane-h b{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:22px}
+.lane.a .lane-h b{color:var(--brand)}
+.lane-h span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.branch-label{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.branch-label::before,.branch-label::after{content:"";height:1px;background:var(--line);flex:1}
+.node.opt{border-style:dashed;background:transparent}
+.report-bar{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+.report-bar i{width:8px;height:8px;border-radius:2px;background:var(--brand);flex:none}
+
+/* stages */
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.stages{display:flex;flex-direction:column;gap:14px}
+.stage details{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.stage summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:start;padding:20px 22px}
+.stage summary::-webkit-details-marker{display:none}
+.stage .num{font-family:var(--f-mono);font-size:13px;color:var(--brand-ink);padding-top:5px;min-width:30px}
+.stage h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.stage .sum{color:var(--muted);font-size:15px;margin-top:4px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
+.pill{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;color:var(--muted)}
+.pill.y{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.chev{width:18px;height:18px;color:var(--muted);transition:transform .2s;margin-top:4px}
+details[open] .chev{transform:rotate(180deg)}
+.metawrap{display:flex;gap:12px;align-items:start}
+.body{padding:4px 22px 26px 70px;display:flex;flex-direction:column;gap:22px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{background:var(--surface-2);border-radius:10px;padding:12px 14px;min-width:0}
+.kv b{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.kv p{font-size:14.5px;line-height:1.5}
+.body h3{font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:none;padding-top:0}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.steps b{font-weight:600}
+.steps p{color:var(--muted);font-size:15px;margin-top:2px}
+.steps .when{font-family:var(--f-mono);font-size:12px;color:var(--brand-ink);margin-left:6px;font-weight:400}
+.script{border-left:3px solid var(--brand);background:var(--surface-2);border-radius:0 10px 10px 0;padding:14px 16px;font-size:15px}
+.script b{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:6px}
+.agenda{width:100%;border-collapse:collapse;font-size:14.5px}
+.agenda td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.agenda td:first-child{font-family:var(--f-mono);font-size:12.5px;color:var(--brand-ink);white-space:nowrap;width:1%;padding-left:0}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted);display:flex;gap:10px}
+.note::before{content:"!";font-family:var(--f-mono);font-size:12px;flex:none;width:20px;height:20px;border-radius:6px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;margin-top:1px}
+
+/* assets */
+.assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.asset{border:1px dashed var(--dash);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.asset.ready{border-style:solid;border-color:var(--line);background:var(--surface-2)}
+.a-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.a-type{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.status{font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.status.todo{background:var(--todo-bg);color:var(--todo)}
+.status.ready{background:var(--ready-bg);color:var(--ready)}
+.asset h4{font-size:15px;font-weight:600}
+.asset p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.asset .skill{font-size:12.5px}
+.asset a.open{font-size:13px;font-weight:600;color:var(--brand-ink);text-decoration:none}
+.asset a.open:hover{text-decoration:underline}
+
+.doclib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:56px}
+.doclib a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px;min-width:0;transition:border-color .15s}
+.doclib a:hover{border-color:var(--brand)}
+.doclib small{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.doclib b{font-size:15.5px}
+.doclib span{font-size:13.5px;color:var(--muted)}
+@media (max-width:560px){.doclib{grid-template-columns:minmax(0,1fr)}}
+.cmds{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cmds b.t{font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink)}
+.cmds table{width:100%;border-collapse:collapse;font-size:14px}
+.cmds td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.cmds tr:first-child td{border-top:none}
+.cmds td:first-child{white-space:nowrap;width:1%}
+.cmds .gap{color:var(--brand-ink);font-family:var(--f-mono);font-size:11px;margin-left:6px}
+.toolkit{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:20px 22px;margin-bottom:56px;display:flex;flex-direction:column;gap:14px}
+.toolkit table{width:100%;border-collapse:collapse;font-size:14.5px}
+.toolkit td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+.toolkit tr:first-child td{border-top:none}
+.toolkit td:first-child{white-space:nowrap;width:1%;padding-left:0}
+.toolkit p{font-size:14.5px;color:var(--muted)}
+@media (max-width:560px){.toolkit td:first-child{white-space:normal}}
+/* library */
+.lib{margin-top:56px}
+.libtable{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.libtable th{text-align:left;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 14px;background:var(--surface-2)}
+.libtable td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.libtable td a{text-decoration:none}
+.libtable td a:hover{text-decoration:underline}
+.libtable code{white-space:nowrap}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;border-top:1px solid var(--line);scrollbar-width:none}
+  .chips a{flex:none;font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted);background:var(--surface)}
+  .chips a.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+  html{scroll-padding-top:124px}
+}
+@media (max-width:720px){
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glance div{border-left:none;border-top:1px solid var(--line)}
+  .glance div:nth-child(-n+2){border-top:none}
+  .glance div:nth-child(even){border-left:1px solid var(--line)}
+  .glance div:last-child{grid-column:1 / -1;border-left:none}
+  .split,.kv,.assets{grid-template-columns:minmax(0,1fr)}
+  .row{flex-direction:column}
+  .arrow{transform:rotate(90deg);line-height:1}
+  .node{flex:none}
+  .stage summary{grid-template-columns:minmax(0,1fr) auto;padding:18px}
+  .stage .num{grid-column:1 / -1;padding:0}
+  .meta{display:none}
+  .body{padding:0 18px 22px}
+  .top .label-long{display:none}
+}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top"><i></i>Yellowtail Raise <span>· Playbook</span></a>
+    <div class="grow"></div>
+    <button class="btn" id="toggle-all" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg><span id="toggle-all-label">Collapse all</span></button>
+    <button class="btn" id="theme-btn" type="button" aria-label="Change theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span id="theme-label">System</span></button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Stages"></nav>
+</header>
+
+<div class="shell" id="top">
+  <aside class="rail" aria-label="Stages">
+    <p class="eyebrow">Stages</p>
+    <ol id="rail"></ol>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Internal SOP · For Jack · v0.8, Oct 2026</p>
+      <h1>How we run a raise, <em>start to close.</em></h1>
+      <p class="lede">The SOP for Yellowtail Raise, our managed fundraising service built on Yellowtail Club. Find and win clients, then run their engagements, from the first conversation at an event to the close-out report. Each stage lists what to do, when, and the assets you need. Every asset links to its template.</p>
+    </section>
+
+    <div class="glance" aria-label="Key numbers">
+      <div><strong>+5</strong><span>new investors added each week, after the launch batch</span></div>
+      <div><strong>6–10</strong><span>first investor calls in the two-week call window (target)</span></div>
+      <div><strong>24 hrs</strong><span>to answer any interested investor</span></div>
+      <div><strong>Fri</strong><span>weekly report by email, before 15:00 CET</span></div>
+      <div><strong>14 days</strong><span>notice to stop an extension</span></div>
+    </div>
+
+
+    <div class="block-title"><h2>Documents</h2><p>Everything Jack uses, in the order he needs it. Built by <code>/yt-raise:playbook</code>.</p></div>
+    <div class="doclib">
+      <a href="https://claude.ai/artifact/8MBECr47LdWb8LvF6pXEYD" target="_blank" rel="noopener"><small>Deck · Stages 02–03</small><b>Offer deck</b><span>Pitch both tracks, KPIs and pricing</span></a>
+      <a href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh" target="_blank" rel="noopener"><small>Kit · Stages 01–04</small><b>Sales kit</b><span>Pitch, outreach, discovery, walkthrough, proposal emails</span></a>
+      <a href="https://claude.ai/artifact/UPHzEwJec3GSzoQbLj4c8J" target="_blank" rel="noopener"><small>Template · Stage 03</small><b>Investor Snapshot</b><span>The free 20-investor report</span></a>
+      <a href="#proposal"><small>Yellowtail Raise · Stage 04</small><b>Proposal page</b><span>Made by /yt-raise:create-proposal, signed on the same link</span></a>
+      <a href="https://docs.google.com/document/d/1_xpUeNb-aEQNqO9zhVwbi7MHMiO1dOQPWUJcRVTiPPY/edit" target="_blank" rel="noopener"><small>Draft · Stage 04</small><b>Engagement letter text</b><span>Only when a client wants one as well as the signed proposal · draft, lawyer review pending</span></a>
+      <a href="https://claude.ai/code/artifact/72323f25-d9a9-4294-bd8d-0fdb332fb598" target="_blank" rel="noopener"><small>Doc · Stage 05</small><b>Onboarding questionnaire</b><span>Editable .docx, attached to the welcome email</span></a>
+      <a href="https://claude.ai/artifact/BnSxT4ZSzMxiZUAJQC7mqB" target="_blank" rel="noopener"><small>Deck · Stage 05</small><b>Kickoff deck</b><span>Nine slides, client-specific (two timeline variants; a filled copy keeps the client's track)</span></a>
+      <a href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR" target="_blank" rel="noopener"><small>Kit · Stages 05–06</small><b>Delivery kit</b><span>Kickoff, sign-off, warm-up, outreach, replies</span></a>
+      <a href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7" target="_blank" rel="noopener"><small>Kit · Stages 07–09</small><b>Reporting kit</b><span>Friday reports, extension and close-out emails</span></a>
+      <a href="https://claude.ai/code/artifact/d72a1fe2-6cd2-4f97-a5d8-6a425bad2967" target="_blank" rel="noopener"><small>Doc · Stage 08</small><b>Extension addendum</b><span>Only when price or scope changes</span></a>
+      <a href="https://claude.ai/artifact/114i9NQmeRnSCtcJoVxDCv" target="_blank" rel="noopener"><small>Template · Stage 09</small><b>Close-out report</b><span>Outcome, funnel, warm investors</span></a>
+    </div>
+
+    <div class="block-title" id="toolkit"><h2>Toolkit: this playbook and its assets</h2><p>Everything here ships inside the <code>yt-raise</code> plugin, in your brand.</p></div>
+    <div class="toolkit">
+      <div class="tablewrap"><table>
+        <tr><td><code>/yt-raise:playbook</code></td><td>Builds this playbook and every asset in your brand and opens it in your browser: the kits, the Snapshot and close-out templates, both decks (a presentable HTML version plus an editable <b>.pptx</b>) and the documents (editable <b>.docx</b>). Files land in <code>yt-raise-assets/</code> in your working folder. Run it again after any change.</td></tr>
+        <tr><td><code>/yt-raise:brand-update</code> &lt;url&gt;</td><td>Reads your website (and brand guidelines, if you attach them) and sets your colours, fonts, logo, practice name, website and advisor name. Shows a preview card with contrast checks, saves on approval and rebuilds everything.</td></tr>
+        <tr><td><code>/yt-raise:customise-playbook</code></td><td>Change the process, scripts, emails, slides or templates by chatting ("our extension is 12,000 DKK", "add a step to stage 03", "rewrite the cold email for SaaS founders"). Changes are saved as your own copies, so plugin updates never wipe them, and it can show exactly how you differ from the standard.</td></tr>
+        <tr><td><code>/yt-raise:export-assets</code></td><td>The editable files only, for sharing: decks as .pptx (PowerPoint or Google Slides) and documents as .docx (Word or Google Docs). Optionally uploads them to a Google Drive folder you choose.</td></tr>
+        <tr><td>One client's documents</td><td><code>/yt-raise:create-proposal</code>, <code>/yt-raise:create-contract</code>, <code>/yt-raise:onboard-client</code>, <code>/yt-raise:kickoff-prep</code>, <code>/yt-raise:extension</code>, <code>/yt-raise:close-out</code> and <code>/yt-raise:investor-snapshot</code> fill these templates for one client, in your brand, into <code>yt-raise-assets/clients/&lt;client&gt;/</code>: .docx and markdown for documents, .pptx and HTML for the kickoff deck. Anything they can't fill shows as <b>[to confirm: …]</b>. The templates are the plugin's, never a Google Drive file.</td></tr>
+      </table></div>
+      <p>Where things live: the plugin holds the standard versions. Your brand and changes are in <code>.yt-raise/</code> in your working folder; commit or share that folder so your team builds the same playbook. Edit a .pptx or .docx by hand for one-off client work; use <code>/yt-raise:customise-playbook</code> for changes everyone should get.</p>
+      <p>Dates: Every round's dates live on its <b>Timeline</b> in Yellowtail, as milestones: kickoff, launch, outreach start, calls start, lead term sheet, lead committed, legal close, plan end and extension notice. The proposal, kickoff deck, Friday report, extension emails and close-out report all quote them. When a date moves, change the milestone (with the reason) and every document follows.</p>
+    </div>
+
+    <!-- PROCESS DIAGRAM -->
+    <div class="block-title"><h2>The process</h2><p>Click any stage to jump to its SOP.</p></div>
+    <a class="report-bar" href="#setup" style="text-decoration:none;margin-bottom:-8px"><i></i>00 · Setup once: plugins, connectors, Yellowtail Raise profile</a>
+    <div class="flow" role="img" aria-label="Process: prospecting, discovery call, free investor snapshot, proposal and agreement, onboarding and kickoff. Plan A adds a readiness sprint and warm-up; Plan B starts with a launch. Both then run outreach, calls and negotiation, then an optional extension and close-out.">
+      <div class="row">
+        <a class="node" href="#prospecting"><small>01</small><span>Prospecting</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node" href="#discovery"><small>02</small><span>Discovery call</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node free" href="#snapshot"><small>03 · FREE</small><span>Investor Snapshot</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node" href="#proposal"><small>04</small><span>Proposal + signing</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node" href="#onboarding"><small>05</small><span>Onboarding + kickoff</span></a>
+      </div>
+      <p class="branch-label">Pick the track agreed in the proposal</p>
+      <div class="split">
+        <div class="lane a">
+          <div class="lane-h"><b>Plan A · Raise Ready</b><span>About 6 months</span></div>
+          <div class="row">
+            <a class="node" href="#plan-a"><small>4 WKS</small><span>Readiness Sprint</span></a>
+            <span class="arrow" aria-hidden="true">→</span>
+            <a class="node" href="#plan-a"><small>12 WKS</small><span>Warm-up</span></a>
+          </div>
+        </div>
+        <div class="lane b">
+          <div class="lane-h"><b>Plan B · Raise Now</b><span>Usually 6–9 weeks</span></div>
+          <div class="row">
+            <a class="node" href="#plan-b"><small>1–2 WKS</small><span>Launch</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="branch-label">Both plans then run the same engine</p>
+      <div class="row">
+        <a class="node" href="#plan-b"><small>2–4 WKS</small><span>Outreach</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node" href="#plan-b"><small>2 WKS</small><span>Calls</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node" href="#plan-b"><small>2–3 DAYS</small><span>Negotiate</span></a>
+      </div>
+      <a class="report-bar" href="#weekly" style="text-decoration:none"><i></i>07 · Weekly report every Friday, with call analysis once calls start</a>
+      <div class="row">
+        <a class="node opt" href="#extension"><small>08 · AFTER 3 OR 6 MONTHS</small><span>Monthly extension</span></a>
+        <span class="arrow" aria-hidden="true">→</span>
+        <a class="node" href="#close"><small>09</small><span>Close-out</span></a>
+      </div>
+    </div>
+
+    <!-- STAGES -->
+    <div class="tools">
+      <div class="block-title" style="margin:0"><h2>Stage by stage</h2></div>
+      <p class="note" style="margin:0">Commands are from Yellowtail Raise (<code>yt-raise</code>) and Yellowtail Club (<code>yt</code>). Every step has a command.</p>
+    </div>
+
+    <div class="stages">
+
+      <!-- 00 -->
+      <section class="stage" id="setup" data-title="Setup" data-num="00">
+        <details open>
+          <summary><span class="num">00</span><div><h2>Setup</h2><p class="sum">Once, before the first client: connect Claude, set up the Yellowtail Raise practice folder, and record the profile every skill reads.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">About 45 min</span><span class="pill">Once</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <ol class="steps">
+              <li><div><b>Install the plugins</b><p>Add the private Yellowtail marketplace, then install <code>yt-raise@yellowtail-raise</code> for the managed service. Install <code>yt@yellowtail-club</code> separately for Yellowtail Club core MCP activities and signed client rounds. Commands show as <code>/yt-raise:…</code> and <code>/yt:…</code>.</p></div></li>
+              <li><div><b>Open this playbook in your brand</b><p>Run <code>/yt-raise:brand-update</code> with your website, then <code>/yt-raise:playbook</code>. It builds this playbook and all assets in your colours and fonts and opens them. See the Toolkit section at the top.</p></div></li>
+              <li><div><b>Connect Yellowtail with the full URL</b><p>Settings → Connectors → Add custom connector, URL <code>https://www.yellowtail.club/api/mcp/admin</code>. Then run <code>/yt:setup</code>: it must show Projects, Pipelines and Enrichment as connected. If anything is missing, reconnect.</p></div></li>
+              <li><div><b>Connect Gmail, Google Calendar and Calendly</b><p>Sign in with your <b>Yellowtail</b> Google account, not a personal or other company one. <code>/yt:setup</code> shows which account each connector uses. Add a meeting-notes tool if you use one (Wispr Flow, Granola, Fireflies, Otter). Google Drive is optional: for uploading finished documents and reading a client's data room, never for templates. Send the proposal document for signature through Google Docs eSignature or your signing tool, and save the signed PDF in the startup folder.</p></div></li>
+              <li><div><b>Run <code>/yt:setup</code></b><p>Checks what's connected and learns your writing voice from your sent email.</p></div></li>
+              <li><div><b>Run <code>/yt-raise:setup</code></b><p>Lays out the practice folder: <code>practice.md</code>, <code>crm/prospects.csv</code>, <code>crm/activity.csv</code>, <code>assets.csv</code> and <code>startups/</code>. Builds the playbook and assets, then optionally interviews you for the practice profile and connects the Yellowtail workspace for signed clients. No practice project or Clients pipeline is created. Each client's round is a separate pipeline in the client's own project, made at onboarding. Use the answers below.</p></div></li>
+              <li><div><b>Booking links and Hunter</b><p>Create the four event types from the Sales kit in Calendly (or as Google Calendar appointment schedules) and give their links to <code>/yt-raise:setup</code>. Add the Hunter API key in Yellowtail under Settings → Integrations. <code>/yt:find-contacts</code> then finds and verifies investor emails, and <code>/yt:export-list</code> sends a list to Hunter.</p></div></li>
+            </ol>
+            <h3>Yellowtail Raise profile answers</h3>
+            <div class="tablewrap"><table class="agenda">
+              <tr><td>Currency</td><td>DKK</td></tr>
+              <tr><td>Services</td><td>Raise Now (3 months: Launch, Outreach, Calls, Negotiation) · Raise Ready (6 months: Readiness Sprint, Warm-up, then the same engine) · Investor Snapshot (free, 20 investors)</td></tr>
+              <tr><td>Fees</td><td>Pricing model: fixed fee. Raise Now 65,000 DKK in three instalments: 21,667 on signing, 21,667 at the start of Outreach and 21,666 at the start of Calls. Raise Ready 92,500 DKK: 30,834 on signing, 30,833 at the start of Warm-up and 30,833 at the start of Outreach. Extension: 15,000 DKK a month after month 3 (Raise Now) or month 6 (Raise Ready), 14 days' notice before month end. Retainer, success fee and tail: none. Payment terms: 14 days.</td></tr>
+              <tr><td>Ideal client</td><td>Next round pre-seed, seed or Series A · investors in the UK and Europe · raising within 6 months · has a deck (or can produce one during Launch) · founder will take investor calls. Deal-breakers: wants a guaranteed raise · won't take calls · won't share the deck or round. Signals: founder posting about the raise · demo day · last round 18–24 months ago · finance hire. Sectors and raise size: your call.</td></tr>
+              <tr><td>Booking links</td><td>Discovery (30m) · Snapshot walkthrough (30m) · Kickoff (90m) · Close-out (30m): Calendly or Google appointment pages</td></tr>
+              <tr><td>Outreach tool</td><td>Hunter through Yellowtail for finding and verifying emails; Hunter Campaigns or the founder's own inbox for sending (or lemlist, if that is what you use)</td></tr>
+              <tr><td>Templates</td><td>The plugin's own (this playbook's documents), or your versions through <code>/yt-raise:customise-playbook</code>. Proposals are Yellowtail records the founder signs on their link; a separate engagement letter (draft, lawyer review pending) only when a client wants one.</td></tr>
+              <tr><td>Alternatives</td><td>Other fundraising advisors · investor databases and platforms · doing it themselves</td></tr>
+              <tr><td>Track record and voice</td><td>Your own, with each past raise marked shareable, anonymised or no.</td></tr>
+            </table></div>
+            <p class="note">The profile stores the fixed fee and instalments, so <code>/yt-raise:engagement-radar</code> reminds you to invoice instalments 2 and 3 and the extension months. Sector tags that don't exist yet are created when you approve a card.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 01 -->
+      <section class="stage" id="prospecting" data-title="Prospecting" data-num="01">
+        <details open>
+          <summary><span class="num">01</span><div><h2>Prospecting</h2><p class="sum">Turn a conversation at an event, an intro or an outbound reply into a booked discovery call.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">Same day</span><span class="pill">Calendly</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>You meet a founder who is raising, or one replies to outreach.</p></div>
+              <div><b>Done when</b><p>A discovery call is in the calendar and the startup is a row in your CRM (<code>crm/prospects.csv</code> in the practice folder).</p></div>
+            </div>
+            <h3>Qualify in two minutes</h3>
+            <ol class="steps">
+              <li><div><b>Stage and size</b><p>Pre-seed to Series A, raising a round we can source investors for.</p></div></li>
+              <li><div><b>Timing</b><p>Raising within the next 6 months. Starting investor conversations within 4 weeks points to Plan B; 4+ months points to Plan A.</p></div></li>
+              <li><div><b>Geography</b><p>UK or European investors, which is where Yellowtail's data is strongest.</p></div></li>
+              <li><div><b>Basics in place</b><p>They have a deck (or can produce one in the sprint) and can make time for investor calls.</p></div></li>
+            </ol>
+            <div class="script"><b>Event pitch · 20 seconds</b>"I help founders raise faster. We track which investors are actively leaning into your space right now, then run the outreach and book the calls for you. Send me your deck and I'll pull 20 investors who fit your round, free. Shall we grab 30 minutes this week?"</div>
+            <h3>Then</h3>
+            <ol class="steps">
+              <li><div><b>Book the discovery call on the spot</b><span class="when">same day</span><p>Share your Discovery booking link (30 minutes, Google Meet; it is in your Yellowtail Raise profile). Aim for a slot within 3 working days.</p></div></li>
+              <li><div><b>Send the follow-up email</b><span class="when">within 24h</span><p>Recap where you met, confirm the call, and ask them to bring their deck.</p></div></li>
+              <li><div><b>Log the lead</b><p>Run <code>/yt-raise:qualify</code>: it adds the startup to your CRM (<code>crm/prospects.csv</code>) with its founder, the round size, timing, where you met and the next step (the discovery call).</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt-raise:qualify</code></td><td>Score a founder you met (paste their name, URL or email) against the ICP; adds the startup to your CRM.</td></tr><tr><td><code>/yt-raise:prospect</code></td><td>Find startups likely to raise soon that fit the ICP, with dated evidence; adds the ones you approve to your CRM.</td></tr><tr><td><code>/yt-raise:prospect-outreach</code></td><td>The follow-up or outbound email to a founder, as a Gmail draft, offering the free Investor Snapshot with your walkthrough booking link; logged in the CRM's activity.</td></tr><tr><td><code>/yt-raise:tier-prospects</code></td><td>Weekly: re-rank everyone in your CRM into tiers A/B/C.</td></tr><tr><td><code>/yt:schedule-meeting</code></td><td>A single-use Calendly link for the Discovery event, in the follow-up draft.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Script"><div class="a-top"><span class="a-type">Script</span><span class="status ready">Ready</span></div><h4>Event pitch card</h4><p>The 20-second pitch, qualifying questions and the Snapshot offer on one phone-friendly card.</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#pitch-card" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Post-event follow-up email</h4><p>Short recap, confirmed call time, ask for the deck.</p><p class="skill">Run: <code>/yt-raise:prospect-outreach</code></p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#follow-up" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+              <div class="asset ready" data-type="Email sequence"><div class="a-top"><span class="a-type">Email sequence</span><span class="status ready">Ready</span></div><h4>Outbound sequence to founders</h4><p>Three-touch sequence for founders spotted raising, leading with the free Snapshot.</p><p class="skill">Run: <code>/yt-raise:prospect-outreach</code></p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#outbound" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+              <div class="asset ready" data-type="Setup"><div class="a-top"><span class="a-type">Setup</span><span class="status ready">Ready</span></div><h4>Booking links</h4><p>Discovery (30m), Snapshot walkthrough (30m), Kickoff (90m), Close-out (30m), in Calendly or Google appointment schedules. All on Google Meet.</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#calendly" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 02 -->
+      <section class="stage" id="discovery" data-title="Discovery call" data-num="02">
+        <details open>
+          <summary><span class="num">02</span><div><h2>Discovery call</h2><p class="sum">Understand the raise, recommend a track and leave with their deck so you can build the Snapshot.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">30 min</span><span class="pill">Google Meet</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>The discovery call is booked.</p></div>
+              <div><b>Done when</b><p>You have the deck and intake answers, and the Snapshot walkthrough is booked.</p></div>
+            </div>
+            <h3>Agenda</h3>
+            <div class="tablewrap"><table class="agenda">
+              <tr><td>0–5</td><td>Intros. How Yellowtail Raise works in one sentence.</td></tr>
+              <tr><td>5–15</td><td>Their raise: amount, stage, target close date, runway, any lead investor, who they have already spoken to.</td></tr>
+              <tr><td>15–20</td><td>Materials: deck, financial model, data room. What exists and what doesn't.</td></tr>
+              <tr><td>20–25</td><td>Recommend Plan A or Plan B. Walk through offer deck slides 2–7.</td></tr>
+              <tr><td>25–30</td><td>Ask for the deck and intake form. Book the Snapshot walkthrough before you hang up.</td></tr>
+            </table></div>
+            <h3>After the call</h3>
+            <ol class="steps">
+              <li><div><b>Send the intake form and recap</b><span class="when">within 2h</span><p>Recap their raise in three lines, attach the intake form, confirm the walkthrough date.</p></div></li>
+              <li><div><b>Update the deal</b><p>Track recommended, round details, objections heard, in their CRM row and <code>startups/&lt;startup&gt;/notes.md</code>.</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt-raise:research-prospect</code></td><td>The brief on the startup and founders before the call.</td></tr><tr><td><code>/yt-raise:discovery-prep</code></td><td>Your discovery-call brief: the research on the startup plus this stage's discovery guide filled in for this founder, with your Snapshot walkthrough booking link and the Snapshot offer.</td></tr><tr><td><code>/yt:call-summary</code></td><td>After the call: summary, recap email draft and the update to their Clients deal.</td></tr><tr><td><code>/yt-raise:competitor-brief</code></td><td>Answer "too expensive" or "we'll do it ourselves".</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Deck"><div class="a-top"><span class="a-type">Deck</span><span class="status ready">Ready</span></div><h4>Offer deck</h4><p>16 slides covering both tracks, KPIs and pricing. Share it from the deck's Share menu before sending the link.</p><a class="open" href="https://claude.ai/artifact/8MBECr47LdWb8LvF6pXEYD" target="_blank" rel="noopener">Open the deck ↗</a></div>
+              <div class="asset ready" data-type="Guide"><div class="a-top"><span class="a-type">Guide</span><span class="status ready">Ready</span></div><h4>Discovery call guide</h4><p>The agenda above plus question bank, objection handling and track decision rules.</p><p class="skill">Run: <code>/yt-raise:discovery-prep</code> (the guide filled in for this founder, with a brief on the startup)</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#discovery-guide" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+              <div class="asset ready" data-type="Form"><div class="a-top"><span class="a-type">Form</span><span class="status ready">Ready</span></div><h4>Snapshot intake form</h4><p>Five minutes: deck link, round size, stage, sector, geography, cheque size, investors to exclude.</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#intake-form" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Post-discovery recap email</h4><p>Three-line recap, intake form link, walkthrough confirmation.</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#recap" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 03 -->
+      <section class="stage" id="snapshot" data-title="Investor Snapshot" data-num="03">
+        <details open>
+          <summary><span class="num">03</span><div><h2>Investor Snapshot</h2><p class="sum">Prove the targeting for free: 20 matched investors, presented on a walkthrough call that ends with the offer.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill y">Free</span><span class="pill">3 working days</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>The intake form and deck arrive.</p></div>
+              <div><b>Done when</b><p>The walkthrough is done and the Snapshot link is shared. The founder requests a proposal from it, or you have prepared one already.</p></div>
+            </div>
+            <ol class="steps">
+              <li><div><b>Run <code>/yt-raise:investor-snapshot</code></b><span class="when">day 1</span><p>Give it their website, deck and intake answers. It finds 20 investors (each with a fit band, a dated deal or signal, the partner to approach and a warm path), adds the top deck issues, and saves the Snapshot in Yellowtail as a desk record with its own public link, made with it. It creates no project, account or deal: their project is made only when they sign. Existing backers are left out as targets and listed as warm-intro sources. New firms are added to Yellowtail for everyone when you approve them.</p></div></li>
+              <li><div><b>Review and edit</b><span class="when">day 1–2</span><p>Remove weak fits, check every signal is recent and sourced, add a two-line summary of the pattern you see.</p></div></li>
+              <li><div><b>Note the deck's top three issues</b><p>Three specific, fixable points. This shows the value of the sprint without doing the sprint.</p></div></li>
+              <li><div><b>Present on the walkthrough call</b><span class="when">by day 3</span><p>10 minutes on the investors, 5 on the deck issues, 10 on the offer (deck slides 5–15), 5 on next steps. Present from the Snapshot's presenter view. Ask: "Shall I send over the proposal?"</p></div></li>
+              <li><div><b>Share the Snapshot</b><span class="when">end of the call</span><p>Send the Snapshot as a PDF (or share its artifact, if you choose). It is theirs to keep whatever they decide. Move their CRM row on and set the next step: the proposal.</p></div></li><li><div><b>Prepare the proposal early if it's going well</b><p>You already know the raise and timing from discovery, so you can create the proposal before the walkthrough and send both at the end of the call. Otherwise, wait for the request.</p></div></li>
+            </ol>
+            <p class="note">Never share the Snapshot link before the call. Present it first; the walkthrough is where the sale happens.</p>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt:find-investors 20</code></td><td>The ranked shortlist of 20, with fit band, evidence and sources.</td></tr><tr><td><code>/yt:create-investor</code> · <code>/yt:find-contacts</code></td><td>File the "new" firms and the right partner at each top-5 firm.</td></tr><tr><td><code>/yt:pitch-review</code></td><td>The three deck issues for the walkthrough.</td></tr><tr><td><code>/yt-raise:investor-snapshot</code> &lt;URL&gt;</td><td>All of the above in one run: the Snapshot saved in Yellowtail with its public link, and an offline copy from the Snapshot template.</td></tr><tr><td><code>/yt-raise:create-proposal</code></td><td>When they want to go ahead: the proposal, starting from the Snapshot and their Clients deal.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Investor Snapshot template</h4><p>Yellowtail Raise-branded one-pager or page: summary, 20 profiles, deck notes, "what happens next".</p><p class="skill">Run: <code>/yt-raise:investor-snapshot</code> (fills this template for an offline copy)</p><a class="open" href="https://claude.ai/artifact/UPHzEwJec3GSzoQbLj4c8J" target="_blank" rel="noopener">Open in Snapshot template ↗</a></div>
+              <div class="asset ready" data-type="Script"><div class="a-top"><span class="a-type">Script</span><span class="status ready">Ready</span></div><h4>Walkthrough call script</h4><p>The 30-minute running order above with transitions into the offer and the proposal ask.</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#walkthrough" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 04 -->
+      <section class="stage" id="proposal" data-title="Proposal + signing" data-num="04">
+        <details open>
+          <summary><span class="num">04</span><div><h2>Proposal + signing</h2><p class="sum">One Word document: the founder reads the proposal and signs it, through Google Docs' eSignature or your e-sign tool. That signature is the engagement.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">Within 24h</span><span class="pill">eSignature</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>They say yes to a proposal on the walkthrough call.</p></div>
+              <div><b>Done when</b><p>The founder has signed the proposal, and the signed PDF is saved in their folder (<code>startups/&lt;startup&gt;/proposal-signed.pdf</code>).</p></div>
+            </div>
+            <h3>What the proposal page shows</h3>
+            <ol class="steps">
+              <li><div><b>Their raise in their words</b><p>Round, timing and goals from the discovery call.</p></div></li>
+              <li><div><b>Their Snapshot investors</b><p>The 20 firms from the walkthrough, with a short line on fit.</p></div></li>
+              <li><div><b>Track and dated timeline</b><p>Plan A or B, with real start and end dates for every phase. They become the round's Timeline in Yellowtail at onboarding.</p></div></li>
+              <li><div><b>Scope, KPIs and what's not included</b><p>The launch batch plus 5 new investors a week, 6–10 first calls in the call window (target), 24-hour replies, negotiation support, the week-2 reset rule, the founder's seven responsibilities.</p></div></li>
+              <li><div><b>Fee and instalments</b><p>One fixed fee in three instalments, each with what triggers it. The first is due on signing, before kickoff.</p></div></li>
+              <li><div><b>Sign</b><p>The founder signs on the page, accepting the proposal and Yellowtail's terms of business together. That is the engagement; there is no separate letter unless the client wants one.</p></div></li>
+            </ol>
+            <h3>Steps</h3>
+            <ol class="steps">
+              <li><div><b>Create the proposal</b><span class="when">within 24h of walkthrough</span><p>Run <code>/yt-raise:create-proposal</code>. It fills the proposal template from their CRM row, the Snapshot and the Yellowtail Raise profile (fee and instalments copied exactly) into a Word document in their folder, then shows you a card with anything still marked [to confirm]. Fill those in: it won't send while any are open. Read the document before you send.</p></div></li>
+              <li><div><b>Send it for signature</b><p>Approve the second card: the proposal goes to your Drive folder as a Google Doc, and you request signatures from the founder (and any co-founder) with Google Docs' eSignature (Tools → eSignature). No Drive? Your e-sign tool, or the Word document by email to sign and return.</p></div></li>
+              <li><div><b>Update if needed</b><p>If something changes after a call (a date, the track), run <code>/yt-raise:create-proposal</code> again before they sign: it updates the same proposal, and the link stays the same.</p></div></li>
+              <li><div><b>Follow up</b><span class="when">day 3, 7, 14</span><p>The desk's Proposal page shows whether it has been opened and signed. Day 3: gentle nudge. Day 7: offer a 15-minute call for questions. Day 14: "parking this for now". Drafts: <code>/yt-raise:prospect-outreach</code>, from the Sales kit's proposal emails. The link has no expiry; withdraw or archive the proposal to switch it off.</p></div></li>
+              <li><div><b>Confirm the signature</b><p>When the signed copy comes back, run <code>/yt-raise:create-contract</code>: it saves the signed PDF in their folder and moves their CRM row to Contract.</p></div></li>
+              <li><div><b>After signing</b><p>Send the first invoice (instalment 1, due on signing), then run <code>/yt-raise:onboard-client</code>: it moves their CRM row to Won, sets up their project and round in Yellowtail, and drafts the welcome email with the onboarding questionnaire attached and your kickoff booking link, within 5 working days.</p></div></li>
+            </ol>
+            <p class="note">Signing the proposal is the engagement: the founder accepts the proposal and Yellowtail's terms of business together, and Yellowtail keeps the signature as the evidence. A separate engagement letter is the exception, made only when a client wants one: <code>/yt-raise:create-contract</code> fills the plugin's engagement letter template as a .docx, clauses unchanged and blanks listed, and it stays marked DRAFT until a lawyer has reviewed it.</p>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt-raise:create-proposal</code></td><td>Fills the plugin's proposal template from your profile into a Word document in the startup's folder, ready to send for signature; their CRM row moves to Proposal. Run it again for changes before they sign.</td></tr><tr><td><code>/yt-raise:prospect-outreach</code></td><td>The day 3, 7 and 14 follow-ups as Gmail drafts.</td></tr><tr><td><code>/yt-raise:create-contract</code></td><td>Saves the signed proposal (that is the engagement) and moves the row to Contract. Only when the client wants a separate letter, fills the engagement letter template as a .docx, clauses verbatim, blanks listed, marked DRAFT pending lawyer review.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Feature"><div class="a-top"><span class="a-type">Yellowtail Raise</span><span class="status ready">Ready</span></div><h4>Proposal page</h4><p>Built by <code>/yt-raise:create-proposal</code> from the standard wording (commitments, your part, not included, reset rule, fee notes). Shared as a private link.</p><p class="skill">Run: <code>/yt-raise:create-proposal</code></p></div>
+              <div class="asset" data-type="Legal"><div class="a-top"><span class="a-type">Legal</span><span class="status todo">Lawyer review</span></div><h4>Engagement letter template</h4><p>Ships with this plugin as a draft, used only when a client wants a letter as well as the signed proposal. A lawyer must review it before a real client signs one.</p><p class="skill">Run: <code>/yt-raise:create-contract</code></p><a class="open" href="https://docs.google.com/document/d/1_xpUeNb-aEQNqO9zhVwbi7MHMiO1dOQPWUJcRVTiPPY/edit" target="_blank" rel="noopener">Current draft text ↗</a></div>
+              <div class="asset ready" data-type="Email set"><div class="a-top"><span class="a-type">Email set</span><span class="status ready">Ready</span></div><h4>Proposal note and follow-ups</h4><p>The short note that goes with the link, plus day 3, day 7 and day 14 follow-ups.</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#proposal-emails" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+              <div class="asset ready" data-type="Setup"><div class="a-top"><span class="a-type">Setup</span><span class="status ready">Ready</span></div><h4>Signing and invoicing setup</h4><p>Nothing to set up for signing. The invoice template, and the currency per client (DKK or EUR).</p><a class="open" href="https://claude.ai/artifact/PnisicREvcqNnnYG9hhgLh#esign-setup" target="_blank" rel="noopener">Open in Sales kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 05 -->
+      <section class="stage" id="onboarding" data-title="Onboarding + kickoff" data-num="05">
+        <details open>
+          <summary><span class="num">05</span><div><h2>Onboarding + kickoff</h2><p class="sum">Collect everything you need, set up the project and agree the plan with dates.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">90 min call</span><span class="pill">Day 1</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>The agreement is signed.</p></div>
+              <div><b>Done when</b><p>Kickoff is done, the questionnaire is back and the timeline is shared.</p></div>
+            </div>
+            <h3>Before kickoff</h3>
+            <ol class="steps">
+              <li><div><b>Send the welcome pack</b><span class="when">on signing</span><p>Welcome email with the onboarding questionnaire attached (.docx, pre-filled with what you already know), your kickoff booking link, comms rules, and the ask for two or three emails the founder wrote, so outreach from their inbox sounds like them.</p></div></li>
+              <li><div><b>Set up the client in Yellowtail</b><p>Create their project and their round's pipeline, put the round's dates on its Timeline, import the Snapshot investors, set filters from the intake answers. Yellowtail emails the founder their invite.</p></div></li>
+              <li><div><b>Collect current investors</b><p>Ask for every current investor and advisor with contact details. They become the warm-intro map.</p></div></li>
+              <li><div><b>Get data room access</b><p>View access to the data room, deck and model, so you can build the AI brain during Launch.</p></div></li>
+              <li><div><b>Prep the kickoff deck</b><p>Their timeline with the dates from the round's Timeline, the questionnaire gaps, your first read of the deck.</p></div></li>
+            </ol>
+            <h3>Kickoff agenda · 90 minutes</h3>
+            <div class="tablewrap"><table class="agenda">
+              <tr><td>0–5</td><td>Intros and roles. Who on their side takes investor calls.</td></tr>
+              <tr><td>5–20</td><td>Goals: round size, close date, must-have and no-go investors.</td></tr>
+              <tr><td>20–35</td><td>Questionnaire walk-through and gaps.</td></tr>
+              <tr><td>35–50</td><td>First impressions of the deck and materials.</td></tr>
+              <tr><td>50–65</td><td>Investor list approach: tiers, exclusions, conversations already under way.</td></tr>
+              <tr><td>65–75</td><td>Outreach setup: which inbox sends, Calendly link, signature, tone.</td></tr>
+              <tr><td>75–85</td><td>Timeline, Friday reports, comms rules (email only, Calendly for calls).</td></tr>
+              <tr><td>85–90</td><td>Next steps and dates for the next working session.</td></tr>
+            </table></div>
+            <h3>After kickoff</h3>
+            <ol class="steps">
+              <li><div><b>Send the kickoff recap and timeline</b><span class="when">same day</span><p>Decisions, open questions, the dated timeline (update the round's Timeline first if a date moved), what you need from them by when.</p></div></li>
+              <li><div><b>Chase the questionnaire</b><span class="when">day 3</span><p>It is due within 3 working days of kickoff.</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt-raise:onboard-client</code></td><td>Once the proposal is signed: moves their CRM row to Won, creates their project in your Yellowtail workspace (<code>/yt:create-project</code>), invites the founder (<code>/yt:add-user</code>; Yellowtail emails the invite) and creates <b>their round</b> as a pipeline in their project (<code>/yt:create-pipeline</code>) with its Timeline, offering the Snapshot investors as deals. Then drafts the welcome email with the questionnaire attached.</td></tr><tr><td><code>/yt:round-strategy</code></td><td>Size, sequence, tiers and timeline for the raise; feeds the kickoff deck.</td></tr><tr><td><code>/yt:data-room</code></td><td>Audit the client's data room and save the AI brain (the "Data room index" note every reply and brief answers from).</td></tr><tr><td><code>/yt-raise:kickoff-prep</code></td><td>The kickoff pack: agenda with questions, the timeline from the round's Timeline, questionnaire gaps, a first read of the deck, and the kickoff deck filled for the client (.pptx and HTML). After the call it drafts the recap.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Document"><div class="a-top"><span class="a-type">Document</span><span class="status ready">Ready</span></div><h4>Onboarding questionnaire</h4><p>Company, round, traction, team, cap table and previous raises, investors in conversation, do-not-contact list, ideal investor, material links, logistics, the founder's voice.</p><p class="skill">Run: <code>/yt-raise:onboard-client</code></p><a class="open" href="https://claude.ai/code/artifact/72323f25-d9a9-4294-bd8d-0fdb332fb598" target="_blank" rel="noopener">Open in Questionnaire doc ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Welcome email</h4><p>What happens next, the questionnaire, kickoff link, comms rules and the founder-voice ask.</p><p class="skill">Run: <code>/yt-raise:onboard-client</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#welcome" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Script"><div class="a-top"><span class="a-type">Script</span><span class="status ready">Ready</span></div><h4>Kickoff agenda and script</h4><p>The 90-minute running order above with questions to ask at each step.</p><p class="skill">Run: <code>/yt-raise:kickoff-prep</code> · <code>/yt:round-strategy</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#kickoff-script" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Deck"><div class="a-top"><span class="a-type">Deck</span><span class="status ready">Ready</span></div><h4>Kickoff deck</h4><p>About 8 client-specific slides: goals, timeline, list approach, roles, reporting.</p><p class="skill">Run: <code>/yt-raise:kickoff-prep</code> · <code>/yt:round-strategy</code></p><a class="open" href="https://claude.ai/artifact/BnSxT4ZSzMxiZUAJQC7mqB" target="_blank" rel="noopener">Open in Kickoff deck ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Kickoff recap and timeline</h4><p>Decisions, dates and the founder's to-dos.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#kickoff-recap" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 06A -->
+      <section class="stage" id="plan-a" data-title="Plan A · Raise Ready" data-num="06A">
+        <details open>
+          <summary><span class="num">06A</span><div><h2>Plan A · Raise Ready</h2><p class="sum">A Readiness Sprint and a Warm-up, then the same outreach, calls and negotiation engine as Plan B, starting with investors who already know them.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">About 6 months</span><span class="pill y">Recommended</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>Kickoff is done.</p></div>
+              <div><b>Done when</b><p>The readiness sign-off is agreed and outreach starts (run it from Plan B).</p></div>
+            </div>
+            <h3>Phase 1 · Readiness Sprint (4 weeks) · instalment 1 on signing</h3>
+            <ol class="steps">
+              <li><div><b>Week 1: Materials audit</b><p>Review the questionnaire, data room and current investors. List the gaps against what investors at their stage will ask for.</p></div></li>
+              <li><div><b>Week 2: Story and deck</b><p>Written deck feedback, then one working session. Agree the narrative and positioning.</p></div></li>
+              <li><div><b>Week 3: Metrics, data room and CRM</b><p>Metrics to track and show, data room checklist, the client's Yellowtail pipeline set up and the investor list tiered. Build the AI brain from the data room.</p></div></li>
+              <li><div><b>Week 4: Warm-up plan</b><p>30–50 tier-A investors to warm up, a warm-intro map from current investors, coffee-chat messages approved, first investor update drafted.</p></div></li>
+            </ol>
+            <h3>Phase 2 · Warm-up (12 weeks) · instalment 2 at the start</h3>
+            <ol class="steps">
+              <li><div><b>Feedback round</b><p>Book 8–12 coffee chats across the phase, framed as feedback with no ask. Brief the founder before each one.</p></div></li>
+              <li><div><b>Monthly investor update</b><span class="when">first week of each month</span><p>Short progress update to the tier-A list, sent from the founder.</p></div></li>
+              <li><div><b>Line up warm intros</b><p>Ask current investors and advisors for intros to tier-A names, timed for the outreach start.</p></div></li>
+              <li><div><b>Feed back into the deck</b><p>Log what investors said and turn recurring points into deck changes.</p></div></li>
+              <li><div><b>Readiness sign-off</b><span class="when">final weeks</span><p>Agree the outreach date and that the story is ready. Then run Outreach, Calls and Negotiate from Plan B. No Launch needed: the sprint already did it. Instalment 3 is invoiced when outreach starts.</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt:pitch-review</code></td><td>Deck feedback during the Readiness Sprint.</td></tr><tr><td><code>/yt:draft-outreach</code></td><td>Coffee-chat requests (ask for a feedback framing, no ask).</td></tr><tr><td><code>/yt:investor-update</code></td><td>The monthly investor update, from the founder's numbers.</td></tr><tr><td><code>/yt:stakeholder-map</code></td><td>Warm paths into tier-A firms.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Deck feedback template</h4><p>Shared with Plan B: slide-by-slide notes, top fixes, investor-eye view.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#deck-feedback" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Checklist"><div class="a-top"><span class="a-type">Checklist</span><span class="status ready">Ready</span></div><h4>Metrics and data room checklist</h4><p>By stage: what investors ask for and where it lives.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#metrics-checklist" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Coffee-chat request</h4><p>Feedback framing, no ask, two lines on the company.</p><p class="skill">Run: <code>/yt:draft-outreach</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#coffee-chat" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Monthly investor update</h4><p>Highlights, metrics, asks. Sent from the founder.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#investor-update" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Checklist"><div class="a-top"><span class="a-type">Checklist</span><span class="status ready">Ready</span></div><h4>Readiness sign-off</h4><p>Shared with Plan B's launch sign-off: story, messages, list and calendar ready.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#signoff" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 06B -->
+      <section class="stage" id="plan-b" data-title="Plan B · Raise Now" data-num="06B">
+        <details open>
+          <summary><span class="num">06B</span><div><h2>Plan B · Raise Now</h2><p class="sum">Launch, then a batch of outreach up front, a focused two-week call window and support through negotiation. Plan A clients join at Outreach.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">6–9 weeks</span><span class="pill">Covered for 3 months</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>Kickoff is done (Plan A clients start at Outreach).</p></div>
+              <div><b>Done when</b><p>A term sheet is signed, or 3 months pass (6 for Plan A) without an extension.</p></div>
+            </div>
+            <h3>Stage 1 · Launch (1–2 weeks) · instalment 1 on signing</h3>
+            <ol class="steps">
+              <li><div><b>CRM set up</b><p>Create the client's Yellowtail project and pipeline. Import the Snapshot investors and the founder's existing conversations.</p></div></li>
+              <li><div><b>Investor prospecting</b><p>Score and tier investors A/B/C. The approved list (usually 150–250) is the launch batch. The founder approves or strikes names. Run <code>/yt:find-contacts</code> on tier A and B so every contact has a verified email before Outreach.</p></div></li>
+              <li><div><b>Messaging and positioning</b><p>Deck feedback and one working session. Write the outreach messages and the warm-intro asks.</p></div></li>
+              <li><div><b>AI brain</b><p>Build a private knowledge base from the data room, deck and model, so investor questions get accurate answers fast.</p></div></li>
+              <li><div><b>Warm-intro map</b><p>Match current investors and advisors to target investors they can introduce.</p></div></li>
+              <li><div><b>Launch sign-off</b><p>Founder confirms by email. The batch is ready to send.</p></div></li>
+            </ol>
+            <h3>Stage 2 · Outreach (2–4 weeks) · instalment 2 at the start</h3>
+            <ol class="steps">
+              <li><div><b>Send the launch batch up front</b><span class="when">week 1</span><p>Every message written for that investor: signal, fit, proof, ask. Concentrating sends brings replies, and calls, into one window.</p></div></li>
+              <li><div><b>Ask for warm intros in the same campaign</b><p>At the same time, ask current investors, advisors and the founder's network to introduce the tier-A names.</p></div></li>
+              <li><div><b>Follow up</b><p>Up to three touches per investor. Answer replies within 24 hours, using the AI brain for questions.</p></div></li>
+              <li><div><b>Top up with 5 new investors a week</b><p>Add five more from fresh Yellowtail signals each week until calls are done.</p></div></li>
+            </ol>
+            <div class="script"><b>Week-2 reset rule</b>If fewer than 4 first calls are booked by the end of outreach week 2, book a free 60-minute pitch reset: rework the messaging and the deck's opening, and re-tier the list. Note it in that week's report.</div>
+            <h3>Stage 3 · Calls (2 weeks) · instalment 3 at the start</h3>
+            <div class="script"><b>The prep brief is the product founders feel most</b>Before every investor call, send a one-page brief the day before: who they are, the fund, what they've backed lately, what they've said recently, likely questions with suggested answers from the AI brain, the angle to take, and the goal for the call. Never let a founder go into a call cold.</div>
+            <ol class="steps">
+              <li><div><b>Book calls into the two-week window</b><p>Interested investors book straight into the founder's Calendly.</p></div></li>
+              <li><div><b>Brief before every call</b><span class="when">day before</span><p>Send the Meeting Prep Brief.</p></div></li>
+              <li><div><b>Analyse after every call</b><span class="when">same day</span><p>From the meeting notes and email threads: what landed, what to improve, what to prep for the next calls, and the next step with that investor.</p></div></li>
+              <li><div><b>Push for second meetings</b><p>Follow up on interest quickly, and keep the 5-a-week top-up going.</p></div></li>
+            </ol>
+            <h3>Stage 4 · Negotiate (2–3 days per term sheet)</h3>
+            <ol class="steps">
+              <li><div><b>Compare terms</b><p>A side-by-side of valuation, amount, board, preferences and anything unusual, against what's standard at their stage.</p></div></li>
+              <li><div><b>Keep momentum with the others</b><p>Tell other interested investors a term sheet is in, so the founder negotiates with options.</p></div></li>
+              <li><div><b>Close cleanly</b><p>Chase open questions and signatures with the founder's lawyer and the lead. The lawyer does the legal review; we never negotiate in the founder's name.</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt:find-investors 40</code> · <code>/yt:investor-prospecting</code></td><td>Build the full list; fill gaps for the segment.</td></tr><tr><td><code>/yt:create-list</code> · <code>/yt:add-to-list</code></td><td>Tier A / B / C lists.</td></tr><tr><td><code>/yt:add-to-pipeline</code></td><td>Put a whole list on the round in one go.</td></tr><tr><td><code>/yt:draft-outreach</code></td><td>Batch cold emails and forwardable warm-intro blurbs, as Gmail drafts.</td></tr><tr><td><code>/yt:inbox-sweep</code> · <code>/yt:follow-ups</code></td><td>Match replies to deals; draft follow-ups and chasers.</td></tr><tr><td><code>/yt:call-prep</code> · <code>/yt:investor-qa-prep</code></td><td>The Meeting Prep Brief: fund activity check, portfolio conflicts, likely questions with answers from the AI brain, the angle and the goal. It can save it as a doc and draft it to the founder.</td></tr><tr><td><code>/yt:call-summary</code></td><td>After each call: analysis, follow-up draft, deal updates.</td></tr><tr><td><code>/yt:handle-objection</code> · <code>/yt:deal-review</code></td><td>Pushback and stuck deals.</td></tr><tr><td><code>/yt:term-sheet-review</code> · <code>/yt:close-plan</code></td><td>Negotiation: compare terms, then plan the close.</td></tr><tr><td><code>/yt:daily-briefing</code> · <code>/yt:end-of-day</code></td><td>Start and close each working day.</td></tr><tr><td><code>/yt:export-list</code></td><td>Send a tier list to Hunter (or CSV). It flags anyone without a verified email first.</td></tr><tr><td><code>/yt:data-room --refresh</code></td><td>Keep the AI brain current when the client updates their documents.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Checklist"><div class="a-top"><span class="a-type">Checklist</span><span class="status ready">Ready</span></div><h4>Launch sign-off checklist</h4><p>Story final, messages and intro asks approved, list approved, Calendly open, sender inbox set up.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#signoff" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Setup"><div class="a-top"><span class="a-type">Setup</span><span class="status ready">Ready</span></div><h4>AI brain setup</h4><p>What to collect from the data room, how to build it, and how to use it for replies and briefs.</p><p class="skill">Run: <code>/yt:data-room</code> · <code>/yt:investor-qa-prep</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#ai-brain" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Setup"><div class="a-top"><span class="a-type">Setup</span><span class="status ready">Ready</span></div><h4>Outreach tooling</h4><p>Hunter, connected through Yellowtail: emails found and verified in <code>/yt:find-contacts</code>, lists sent to Hunter with <code>/yt:export-list</code>, and sequences sent from the founder's Gmail or Outlook.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#tooling" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Email sequence"><div class="a-top"><span class="a-type">Email sequence</span><span class="status ready">Ready</span></div><h4>Investor outreach sequence</h4><p>Launch batch message plus two follow-ups, personalised per investor from Yellowtail signals.</p><p class="skill">Run: <code>/yt:draft-outreach</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#outreach-sequence" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Warm-intro request</h4><p>Asks to current investors, advisors and the founder's network, sent in the same campaign.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#warm-intros" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Meeting Prep Brief</h4><p>One page the day before every call: fund, recent deals, signals, likely questions with suggested answers, the angle to take, goal.</p><p class="skill">Run: <code>/yt:call-prep</code> · <code>/yt:investor-qa-prep</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#pre-call-brief" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Post-call analysis</h4><p>What landed, what to improve, what to prep next, next step with the investor.</p><p class="skill">Run: <code>/yt:call-summary</code></p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#call-analysis" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Investor reply and booking</h4><p>Replies for "interested", "send more info", "not now" and "pass, but why".</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#investor-replies" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Negotiation support</h4><p>Term comparison table and the follow-up emails for the close.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#negotiation" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+              <div class="asset ready" data-type="Agenda"><div class="a-top"><span class="a-type">Agenda</span><span class="status ready">Ready</span></div><h4>Pitch reset session</h4><p>60 minutes: what investors said, message rework, deck opening, re-tiering.</p><a class="open" href="https://claude.ai/artifact/L4NVJQX5xLk9RVcFa6vbxR#pitch-reset" target="_blank" rel="noopener">Open in Delivery kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 07 -->
+      <section class="stage" id="weekly" data-title="Weekly report" data-num="07">
+        <details open>
+          <summary><span class="num">07</span><div><h2>Weekly report</h2><p class="sum">One email every Friday from warm-up or outreach onwards, with call analysis once calls start.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">Fri · 15:00 CET</span><span class="pill">Email</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <h3>Every report includes</h3>
+            <ol class="steps">
+              <li><div><b>Timeline line at the top</b><p>"Calls, week 1 of 2 · Plan ends [date] · Extension decision by [date]", with the dates from the round's Timeline. Repeat it every week, and say so when a milestone moved.</p></div></li>
+              <li><div><b>The numbers</b><p>Batch sent, new investors added, replies, warm intros, calls booked and held, second meetings, passes with reasons.</p></div></li>
+              <li><div><b>Call analysis</b><p>From meeting notes and emails: what landed, what to improve, and what to prep more for the next calls.</p></div></li>
+              <li><div><b>Highlights and investor notes</b><p>Calls coming up, notable replies, patterns in feedback.</p></div></li>
+              <li><div><b>Next week and what we need from you</b><p>The plan for next week, plus calendar slots, deck tweaks or missing debriefs.</p></div></li>
+            </ol>
+            <p class="note">Four weeks before the plan ends, add the renewal heads-up (stage 08). If the week-2 reset rule triggered, say so in the report.</p>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt-raise:client-update</code></td><td>The Friday report to the founder, as a Gmail draft: timeline line, numbers, call analysis, next week, what we need, and the renewal heads-up when it is due.</td></tr><tr><td><code>/yt:weekly-wrap</code> · <code>/yt:pipeline-review</code> · <code>/yt:round-forecast</code></td><td>Your own view of the week and the round.</td></tr><tr><td><code>/yt:portfolio-review</code></td><td>Every client side by side, Monday.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Email template"><div class="a-top"><span class="a-type">Email template</span><span class="status ready">Ready</span></div><h4>Weekly report email</h4><p>Outreach and calls version and warm-up version, with the call analysis block.</p><p class="skill">Run: <code>/yt-raise:client-update</code></p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#weekly-outreach" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 08 -->
+      <section class="stage" id="extension" data-title="Extension" data-num="08">
+        <details open>
+          <summary><span class="num">08</span><div><h2>Monthly extension <span class="pill" style="vertical-align:middle">Optional</span></h2><p class="sum">If the round is still open after 3 months (Raise Now) or 6 months (Raise Ready), the agreement rolls on monthly with a fresh plan each month.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">4 weeks before end</span><span class="pill">15,000 DKK/mo</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>Four weeks before the plan ends: month 3 for Raise Now, month 6 for Raise Ready.</p></div>
+              <div><b>Done when</b><p>The client confirms the extension and gets a month plan, or moves to close-out.</p></div>
+            </div>
+            <ol class="steps">
+              <li><div><b>Renewal heads-up in the report</b><span class="when">4 weeks before end</span><p>One block: the plan ends on [date], decision needed by [date] (the plan end and extension notice milestones on the round's Timeline), what we'd recommend.</p></div></li>
+              <li><div><b>Decision email</b><span class="when">3 weeks before end</span><p>Pipeline summary, recommendation, a draft month plan, and two options: continue or close. Ask for a reply 14 days before the plan ends.</p></div></li>
+              <li><div><b>If they continue</b><p>No new contract: the agreement already rolls on. Send the month plan on day 1 with that month's targets, then the invoice.</p></div></li>
+              <li><div><b>If scope or price changes</b><p>Send the one-page extension addendum for signature; <code>/yt-raise:extension</code> fills it as a .docx.</p></div></li>
+              <li><div><b>Each extension month</b><span class="when">week 2 of the month</span><p>Repeat the heads-up in the report so nothing rolls on by surprise.</p></div></li>
+              <li><div><b>If they stop</b><p>Go to close-out.</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt-raise:engagement-radar</code></td><td>Instalments due (with what triggers each), plans ending, notice deadlines and extension invoices; drafts the emails.</td></tr><tr><td><code>/yt-raise:extension</code></td><td>The renewal heads-up block, the decision email and the month plan; fills the addendum if price or scope changes.</td></tr><tr><td><code>/yt-raise:client-health --qbr</code></td><td>Promised vs delivered before the continue-or-close conversation.</td></tr><tr><td><code>/yt:round-forecast</code></td><td>Where the round is likely to land, for the recommendation.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Renewal heads-up line</h4><p>Block for the report four weeks before the plan ends, and in each extension month.</p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#renewal-line" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Extension decision email</h4><p>Summary, recommendation, continue or close.</p><p class="skill">Run: <code>/yt-raise:engagement-radar</code> · <code>/yt-raise:client-health</code></p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#decision-email" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Month plan</h4><p>One page by email: investors to reach, call target, what changes, dates.</p><p class="skill">Run: <code>/yt-raise:engagement-radar</code> · <code>/yt-raise:client-health</code></p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#month-plan" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+              <div class="asset ready" data-type="Legal"><div class="a-top"><span class="a-type">Legal</span><span class="status ready">Ready</span></div><h4>Extension addendum</h4><p>One page, signed, only when price, scope or KPIs change.</p><p class="skill">Run: <code>/yt-raise:extension</code></p><a class="open" href="https://claude.ai/code/artifact/d72a1fe2-6cd2-4f97-a5d8-6a425bad2967" target="_blank" rel="noopener">Open in Addendum doc ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 09 -->
+      <section class="stage" id="close" data-title="Close-out" data-num="09">
+        <details open>
+          <summary><span class="num">09</span><div><h2>Close-out</h2><p class="sum">Wrap up cleanly: final report, pipeline handover and a referral ask.</p></div>
+          <div class="metawrap"><div class="meta"><span class="pill">5 working days</span><span class="pill">30 min call</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div></summary>
+          <div class="body">
+            <div class="kv">
+              <div><b>Starts when</b><p>The round closes, the client stops, or the plan ends without an extension.</p></div>
+              <div><b>Done when</b><p>Report and pipeline are handed over, the final invoice is sent and the founders' guest access is settled.</p></div>
+            </div>
+            <ol class="steps">
+              <li><div><b>Write the close-out report</b><span class="when">within 5 working days</span><p>Totals for the whole engagement, investor feedback themes, who is still warm and the suggested next step with each.</p></div></li>
+              <li><div><b>Export the pipeline</b><p>Every investor contacted, status and notes, so the founder can keep working it.</p></div></li>
+              <li><div><b>Close-out call</b><p>Walk through the report, agree any follow-ups, ask for a testimonial and two founder referrals.</p></div></li>
+              <li><div><b>Final invoice and archive</b><p>Send any final invoice. <code>/yt-raise:close-out</code> logs it in the CRM's activity and offers to remove the founders as guests; investor signals stay in the database.</p></div></li>
+            </ol>
+            <div class="cmds"><b class="t">Run in Claude</b><div class="tablewrap"><table><tr><td><code>/yt:pass-analysis</code></td><td>Why investors passed, for the report's feedback themes.</td></tr><tr><td><code>/yt:crm-hygiene</code></td><td>Clean the pipeline before you export it.</td></tr><tr><td><code>/yt-raise:referrals</code></td><td>Ask the founder for intros.</td></tr><tr><td><code>/yt-raise:create-asset case-study</code></td><td>Turn a good raise into a case study (with permission).</td></tr><tr><td><code>/yt-raise:close-out</code></td><td>The close-out report doc, the pipeline export, the close-out email and the testimonial and referral ask.</td></tr></table></div></div>
+            <h3>Assets</h3>
+            <div class="assets">
+              <div class="asset ready" data-type="Template"><div class="a-top"><span class="a-type">Template</span><span class="status ready">Ready</span></div><h4>Close-out report</h4><p>Engagement totals, timeline, feedback themes, warm investors and next steps.</p><p class="skill">Run: <code>/yt-raise:close-out</code> (fills this template, with <code>/yt:pass-analysis</code> for the themes)</p><a class="open" href="https://claude.ai/artifact/114i9NQmeRnSCtcJoVxDCv" target="_blank" rel="noopener">Open in Close-out template ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Close-out email</h4><p>Report, pipeline export and call booking link.</p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#closeout-email" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+              <div class="asset ready" data-type="Email"><div class="a-top"><span class="a-type">Email</span><span class="status ready">Ready</span></div><h4>Testimonial and referral ask</h4><p>Two-question testimonial and a referral request.</p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#testimonial" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+              <div class="asset ready" data-type="Export"><div class="a-top"><span class="a-type">Export</span><span class="status ready">Ready</span></div><h4>Pipeline export</h4><p>CSV or shared view from Yellowtail.</p><a class="open" href="https://claude.ai/artifact/WofGXd8JFwGDjyM9cBPTE7#pipeline-export" target="_blank" rel="noopener">Open in Reporting kit ↗</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- LIBRARY -->
+    <section class="lib" id="assets" data-title="Asset tracker" data-num="—">
+      <div class="block-title"><h2>Asset tracker</h2><div class="counts" id="counts"></div></div>
+      <div class="tablewrap"><table class="libtable" id="libtable">
+        <thead><tr><th>Asset</th><th>Type</th><th>Stage</th><th>Skill</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <footer><span>Yellowtail Raise playbook · v0.8</span><span>Comms: email for updates, Calendly + Google Meet for calls. No Slack or WhatsApp.</span></footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var modes=['system','light','dark'], labels={system:'System',light:'Light',dark:'Dark'};
+  var mode='system';
+  try{ var s=localStorage.getItem('yt-theme'); if(modes.indexOf(s)>-1) mode=s; }catch(e){}
+  function apply(){ if(mode==='system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',mode); document.getElementById('theme-label').textContent=labels[mode]; }
+  apply();
+  document.getElementById('theme-btn').addEventListener('click',function(){
+    mode=modes[(modes.indexOf(mode)+1)%modes.length]; apply();
+    try{ localStorage.setItem('yt-theme',mode); }catch(e){}
+  });
+
+  var stages=[].slice.call(document.querySelectorAll('.stage, .lib'));
+  var rail=document.getElementById('rail'), chips=document.getElementById('chips');
+  stages.forEach(function(s){
+    var li=document.createElement('li'), a=document.createElement('a');
+    a.href='#'+s.id; a.innerHTML='<b>'+s.dataset.num+'</b><span>'+s.dataset.title+'</span>';
+    li.appendChild(a); rail.appendChild(li);
+    var c=document.createElement('a'); c.href='#'+s.id; c.textContent=s.dataset.title; chips.appendChild(c);
+  });
+  var links=[].slice.call(document.querySelectorAll('#rail a, #chips a'));
+  function mark(id){ links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href')==='#'+id); }); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); },{rootMargin:'-30% 0px -60% 0px'});
+    stages.forEach(function(s){ io.observe(s); });
+  }
+  links.forEach(function(l){ l.addEventListener('click',function(){ var t=document.querySelector(l.getAttribute('href')); var d=t&&t.querySelector('details'); if(d) d.open=true; }); });
+  document.querySelectorAll('.flow a.node, .flow a.report-bar').forEach(function(l){ l.addEventListener('click',function(){ var t=document.querySelector(l.getAttribute('href')); var d=t&&t.querySelector('details'); if(d) d.open=true; }); });
+
+  var dets=[].slice.call(document.querySelectorAll('.stage details'));
+  var lbl=document.getElementById('toggle-all-label');
+  function sync(){ lbl.textContent = dets.every(function(d){return d.open;}) ? 'Collapse all' : 'Expand all'; }
+  dets.forEach(function(d){ d.addEventListener('toggle',sync); });
+  document.getElementById('toggle-all').addEventListener('click',function(){
+    var open=!dets.every(function(d){return d.open;}); dets.forEach(function(d){ d.open=open; }); sync();
+  });
+
+  var tbody=document.querySelector('#libtable tbody'), ready=0, todo=0;
+  document.querySelectorAll('.stage').forEach(function(s){
+    s.querySelectorAll('.asset').forEach(function(a){
+      var isReady=a.classList.contains('ready'); isReady?ready++:todo++;
+      var code=a.querySelector('.skill code');
+      var tr=document.createElement('tr');
+      function td(html){ var c=document.createElement('td'); c.innerHTML=html; tr.appendChild(c); }
+      var op=a.querySelector('a.open'), nm=a.querySelector('h4').textContent;
+      td(op?'<a href="'+op.getAttribute('href')+'" target="_blank" rel="noopener"><b>'+nm+'</b> ↗</a>':'<b>'+nm+'</b>');
+      td(a.dataset.type||'');
+      td('<a href="#'+s.id+'">'+s.dataset.num+' · '+s.dataset.title+'</a>');
+      td(code?'<code>'+code.textContent+'</code>':'<span style="color:var(--muted)">—</span>');
+      td('<span class="status '+(isReady?'ready':'todo')+'">'+(isReady?'Ready':'To build')+'</span>');
+      tbody.appendChild(tr);
+    });
+  });
+  document.getElementById('counts').innerHTML='<span class="status ready">'+ready+' ready</span>'+(todo?'<span class="status todo">'+todo+' to build</span>':'');
+})();
+</script>

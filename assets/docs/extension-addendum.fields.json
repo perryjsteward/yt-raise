@@ -1,0 +1,65 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}}; label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "client_name": {
+      "description": "The client company's name as usually written (names the output folder).",
+      "label": "[Company]"
+    },
+    "client_legal_name": {
+      "description": "The client company's full legal name.",
+      "label": "[Company legal name]"
+    },
+    "provider_legal_name": {
+      "description": "The practice's legal entity.",
+      "label": "[Yellowtail legal entity]"
+    },
+    "original_signing_date": {
+      "description": "The date the original agreement (the proposal) was signed.",
+      "label": "[original signing date]"
+    },
+    "extension_start": {
+      "description": "The first day the changed terms apply.",
+      "label": "[start date]"
+    },
+    "extension_months": {
+      "description": "How many months the changed terms run.",
+      "label": "[number]"
+    },
+    "extension_end": {
+      "description": "The last day the changed terms apply.",
+      "label": "[end date]"
+    },
+    "new_fee": {
+      "description": "The new monthly fee in DKK.",
+      "label": "[new fee]"
+    },
+    "new_reach": {
+      "description": "New investors reached a week.",
+      "label": "[new figure]"
+    },
+    "new_calls_target": {
+      "description": "First investor calls target a month.",
+      "label": "[new target]"
+    },
+    "added_scope": {
+      "description": "Scope added, or None.",
+      "label": "[e.g. a second outreach campaign to a new investor tier]"
+    },
+    "removed_scope": {
+      "description": "Scope removed, or None.",
+      "label": "[e.g. no new investor research; follow-ups only]"
+    },
+    "founder_name": {
+      "description": "The founder signing for the client.",
+      "label": "[Founder name]"
+    },
+    "founder_title": {
+      "description": "That founder's title.",
+      "label": "[Title]"
+    },
+    "advisor_name": {
+      "description": "The advisor's full name.",
+      "label": "Jack [surname]"
+    }
+  }
+}

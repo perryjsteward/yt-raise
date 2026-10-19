@@ -1,0 +1,161 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}}; label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "client_name": {
+      "description": "The client company's name (names the output folder).",
+      "label": "[Company]"
+    },
+    "report_date": {
+      "description": "The date of this report.",
+      "label": "[Date]"
+    },
+    "advisor_name": {
+      "description": "The advisor's name.",
+      "label": "[Jack]"
+    },
+    "outcome": {
+      "description": "One sentence on the outcome, e.g. You closed EUR 1.2M of a EUR 1.5M seed, led by X, with three conversations still live.",
+      "label": "[One sentence on the outcome, e.g. \"You closed €1.2M of a €1.5M seed, led by X, with three conversations still live.\"]"
+    },
+    "track": {
+      "description": "Raise Now or Raise Ready.",
+      "label": "[Raise Now]"
+    },
+    "period_start": {
+      "description": "The engagement's first day: the kickoff milestone on the round's Timeline.",
+      "label": "[date]"
+    },
+    "period_end": {
+      "description": "The engagement's last day: the plan_end milestone on the round's Timeline, or the last extension month's end.",
+      "label": "[date]"
+    },
+    "round_summary": {
+      "description": "Round size and stage, e.g. EUR 1.5M seed.",
+      "label": "[€1.5M seed]"
+    },
+    "amount_committed": {
+      "description": "Amount committed at close-out, e.g. EUR 1.2M.",
+      "label": "[€1.2M]"
+    },
+    "funnel_reached": {
+      "description": "Funnel: number of investors at 'Investors reached', a whole number from the round's pipeline and event log.",
+      "label": "200"
+    },
+    "funnel_replied": {
+      "description": "Funnel: number of investors at 'Replied', a whole number from the round's pipeline and event log.",
+      "label": "46"
+    },
+    "funnel_first_calls": {
+      "description": "Funnel: number of investors at 'First calls', a whole number from the round's pipeline and event log.",
+      "label": "24"
+    },
+    "funnel_second_meetings": {
+      "description": "Funnel: number of investors at 'Second meetings', a whole number from the round's pipeline and event log.",
+      "label": "9"
+    },
+    "funnel_diligence": {
+      "description": "Funnel: number of investors at 'Diligence', a whole number from the round's pipeline and event log.",
+      "label": "4"
+    },
+    "funnel_committed": {
+      "description": "Funnel: number of investors at 'Committed', a whole number from the round's pipeline and event log.",
+      "label": "3"
+    },
+    "theme_1_title": {
+      "description": "Feedback theme 1: a short title (from /yt:pass-analysis).",
+      "label": "[Theme one]"
+    },
+    "theme_1_detail": {
+      "description": "Feedback theme 1: what investors said, and how many said it.",
+      "label": "[What investors said, and how many said it.]"
+    },
+    "theme_2_title": {
+      "description": "Feedback theme 2: a short title (from /yt:pass-analysis).",
+      "label": "[Theme two]"
+    },
+    "theme_2_detail": {
+      "description": "Feedback theme 2: what investors said, and how many said it.",
+      "label": "[What investors said.]"
+    },
+    "theme_3_title": {
+      "description": "Feedback theme 3: a short title (from /yt:pass-analysis).",
+      "label": "[Theme three]"
+    },
+    "theme_3_detail": {
+      "description": "Feedback theme 3: what investors said, and how many said it.",
+      "label": "[What investors said.]"
+    },
+    "warm_1_name": {
+      "description": "Warm investor 1: name and fund, e.g. Sarah Lee · Northwind.",
+      "label": "[Investor] · [Fund]"
+    },
+    "warm_1_status": {
+      "description": "Warm investor 1: where it stands.",
+      "label": "[Second meeting]"
+    },
+    "warm_1_last": {
+      "description": "Warm investor 1: date of last contact.",
+      "label": "[date]"
+    },
+    "warm_1_next": {
+      "description": "Warm investor 1: suggested next step.",
+      "label": "[Send Q1 numbers in January]"
+    },
+    "warm_1_owner": {
+      "description": "Warm investor 1: who owns the next step.",
+      "label": "[Founder]"
+    },
+    "warm_2_name": {
+      "description": "Warm investor 2: name and fund, e.g. Sarah Lee · Northwind.",
+      "label": "[Investor] · [Fund]"
+    },
+    "warm_2_status": {
+      "description": "Warm investor 2: where it stands.",
+      "label": "[Not now]"
+    },
+    "warm_2_last": {
+      "description": "Warm investor 2: date of last contact.",
+      "label": "[date]"
+    },
+    "warm_2_next": {
+      "description": "Warm investor 2: suggested next step.",
+      "label": "[Monthly update]"
+    },
+    "warm_2_owner": {
+      "description": "Warm investor 2: who owns the next step.",
+      "label": "[Founder]"
+    },
+    "warm_3_name": {
+      "description": "Warm investor 3: name and fund, e.g. Sarah Lee · Northwind.",
+      "label": "[Investor] · [Fund]"
+    },
+    "warm_3_status": {
+      "description": "Warm investor 3: where it stands.",
+      "label": "[Diligence]"
+    },
+    "warm_3_last": {
+      "description": "Warm investor 3: date of last contact.",
+      "label": "[date]"
+    },
+    "warm_3_next": {
+      "description": "Warm investor 3: suggested next step.",
+      "label": "[Answer data room questions]"
+    },
+    "warm_3_owner": {
+      "description": "Warm investor 3: who owns the next step.",
+      "label": "[Founder]"
+    },
+    "next_step_1": {
+      "description": "Recommended next step 1.",
+      "label": "[Next step one, e.g. close the remaining €300k from the three live conversations by date]"
+    },
+    "next_step_2": {
+      "description": "Recommended next step 2.",
+      "label": "[Next step two, e.g. send monthly updates to the 12 warm investors]"
+    },
+    "next_step_3": {
+      "description": "Recommended next step 3.",
+      "label": "[Next step three, e.g. fix the retention slide before the next round]"
+    }
+  }
+}

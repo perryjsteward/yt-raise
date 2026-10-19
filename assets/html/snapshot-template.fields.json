@@ -1,0 +1,517 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}}; label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "client_name": {
+      "description": "The startup's name (names the output folder).",
+      "label": "[Company]"
+    },
+    "report_date": {
+      "description": "The Snapshot's date.",
+      "label": "[Date]"
+    },
+    "advisor_name": {
+      "description": "The advisor's full name.",
+      "label": "[Jack Peters]"
+    },
+    "round_summary": {
+      "description": "Round size and stage, e.g. EUR 1.5M seed.",
+      "label": "[€1.5M seed]"
+    },
+    "stage": {
+      "description": "The round's stage.",
+      "label": "[Seed]"
+    },
+    "sector": {
+      "description": "The startup's sector, e.g. B2B fintech.",
+      "label": "[B2B fintech]"
+    },
+    "geography": {
+      "description": "Investor geography searched, e.g. Nordics, UK.",
+      "label": "[Nordics, UK]"
+    },
+    "proposal_by": {
+      "description": "The date the proposal and agreement could be in place.",
+      "label": "[date]"
+    },
+    "first_sends": {
+      "description": "The date the first investor outreach could go out.",
+      "label": "[date]"
+    },
+    "pattern_1": {
+      "description": "Pattern 1 across the 20 investors, one sentence.",
+      "label": "[Pattern one, e.g. seven of the 20 have backed a payments company in the last year.]"
+    },
+    "pattern_2": {
+      "description": "Pattern 2 across the 20 investors, one sentence.",
+      "label": "[Pattern two, e.g. Nordic funds are writing smaller first cheques and leading less often.]"
+    },
+    "pattern_3": {
+      "description": "Pattern 3 across the 20 investors, one sentence.",
+      "label": "[Pattern three, e.g. three investors have publicly asked for founders in this space.]"
+    },
+    "investor_1_name": {
+      "description": "Investor 1 (top five): the person's name.",
+      "label": "[Investor name]"
+    },
+    "investor_1_role": {
+      "description": "Investor 1: role and fund, e.g. Partner · Northwind.",
+      "label": "[Partner] · [Fund]"
+    },
+    "investor_1_score": {
+      "description": "Investor 1: fit score out of 100.",
+      "label": "[94]"
+    },
+    "investor_1_signal": {
+      "description": "Investor 1: the recent signal, dated.",
+      "label": "[Posted about seed B2B payments 3 days ago and asked founders to get in touch.]"
+    },
+    "investor_1_why": {
+      "description": "Investor 1: why they fit.",
+      "label": "[Led two seed rounds in adjacent markets; cheque size matches.]"
+    },
+    "investor_1_path": {
+      "description": "Investor 1: the way in (warm path or reason for a cold note).",
+      "label": "[Intro via a mutual connection]"
+    },
+    "investor_1_tag_stage": {
+      "description": "Investor 1: stage tag, e.g. Seed.",
+      "label": "[Seed]"
+    },
+    "investor_1_tag_sector": {
+      "description": "Investor 1: sector tag, e.g. Fintech.",
+      "label": "[Fintech]"
+    },
+    "investor_1_tag_cheque": {
+      "description": "Investor 1: cheque tag, e.g. EUR 250k–1M.",
+      "label": "[€250k–1M]"
+    },
+    "investor_1_source": {
+      "description": "Investor 1: the signal's source and date.",
+      "label": "[LinkedIn post · date]"
+    },
+    "investor_2_name": {
+      "description": "Investor 2 (top five): the person's name.",
+      "label": "[Investor name]"
+    },
+    "investor_2_role": {
+      "description": "Investor 2: role and fund, e.g. Partner · Northwind.",
+      "label": "[Principal] · [Fund]"
+    },
+    "investor_2_score": {
+      "description": "Investor 2: fit score out of 100.",
+      "label": "[91]"
+    },
+    "investor_2_signal": {
+      "description": "Investor 2: the recent signal, dated.",
+      "label": "[Recent signal]"
+    },
+    "investor_2_why": {
+      "description": "Investor 2: why they fit.",
+      "label": "[Why they fit]"
+    },
+    "investor_2_path": {
+      "description": "Investor 2: the way in (warm path or reason for a cold note).",
+      "label": "[Way in]"
+    },
+    "investor_2_tag_stage": {
+      "description": "Investor 2: stage tag, e.g. Seed.",
+      "label": "[Stage]"
+    },
+    "investor_2_tag_sector": {
+      "description": "Investor 2: sector tag, e.g. Fintech.",
+      "label": "[Sector]"
+    },
+    "investor_2_tag_cheque": {
+      "description": "Investor 2: cheque tag, e.g. EUR 250k–1M.",
+      "label": "[Cheque]"
+    },
+    "investor_2_source": {
+      "description": "Investor 2: the signal's source and date.",
+      "label": "[Source · date]"
+    },
+    "investor_3_name": {
+      "description": "Investor 3 (top five): the person's name.",
+      "label": "[Investor name]"
+    },
+    "investor_3_role": {
+      "description": "Investor 3: role and fund, e.g. Partner · Northwind.",
+      "label": "[Partner] · [Fund]"
+    },
+    "investor_3_score": {
+      "description": "Investor 3: fit score out of 100.",
+      "label": "[89]"
+    },
+    "investor_3_signal": {
+      "description": "Investor 3: the recent signal, dated.",
+      "label": "[Recent signal]"
+    },
+    "investor_3_why": {
+      "description": "Investor 3: why they fit.",
+      "label": "[Why they fit]"
+    },
+    "investor_3_path": {
+      "description": "Investor 3: the way in (warm path or reason for a cold note).",
+      "label": "[Way in]"
+    },
+    "investor_3_tag_stage": {
+      "description": "Investor 3: stage tag, e.g. Seed.",
+      "label": "[Stage]"
+    },
+    "investor_3_tag_sector": {
+      "description": "Investor 3: sector tag, e.g. Fintech.",
+      "label": "[Sector]"
+    },
+    "investor_3_tag_cheque": {
+      "description": "Investor 3: cheque tag, e.g. EUR 250k–1M.",
+      "label": "[Cheque]"
+    },
+    "investor_3_source": {
+      "description": "Investor 3: the signal's source and date.",
+      "label": "[Source · date]"
+    },
+    "investor_4_name": {
+      "description": "Investor 4 (top five): the person's name.",
+      "label": "[Investor name]"
+    },
+    "investor_4_role": {
+      "description": "Investor 4: role and fund, e.g. Partner · Northwind.",
+      "label": "[Angel]"
+    },
+    "investor_4_score": {
+      "description": "Investor 4: fit score out of 100.",
+      "label": "[87]"
+    },
+    "investor_4_signal": {
+      "description": "Investor 4: the recent signal, dated.",
+      "label": "[Recent signal]"
+    },
+    "investor_4_why": {
+      "description": "Investor 4: why they fit.",
+      "label": "[Why they fit]"
+    },
+    "investor_4_path": {
+      "description": "Investor 4: the way in (warm path or reason for a cold note).",
+      "label": "[Way in]"
+    },
+    "investor_4_tag_stage": {
+      "description": "Investor 4: stage tag, e.g. Seed.",
+      "label": "[Stage]"
+    },
+    "investor_4_tag_sector": {
+      "description": "Investor 4: sector tag, e.g. Fintech.",
+      "label": "[Sector]"
+    },
+    "investor_4_tag_cheque": {
+      "description": "Investor 4: cheque tag, e.g. EUR 250k–1M.",
+      "label": "[Cheque]"
+    },
+    "investor_4_source": {
+      "description": "Investor 4: the signal's source and date.",
+      "label": "[Source · date]"
+    },
+    "investor_5_name": {
+      "description": "Investor 5 (top five): the person's name.",
+      "label": "[Investor name]"
+    },
+    "investor_5_role": {
+      "description": "Investor 5: role and fund, e.g. Partner · Northwind.",
+      "label": "[Partner] · [Fund]"
+    },
+    "investor_5_score": {
+      "description": "Investor 5: fit score out of 100.",
+      "label": "[85]"
+    },
+    "investor_5_signal": {
+      "description": "Investor 5: the recent signal, dated.",
+      "label": "[Recent signal]"
+    },
+    "investor_5_why": {
+      "description": "Investor 5: why they fit.",
+      "label": "[Why they fit]"
+    },
+    "investor_5_path": {
+      "description": "Investor 5: the way in (warm path or reason for a cold note).",
+      "label": "[Way in]"
+    },
+    "investor_5_tag_stage": {
+      "description": "Investor 5: stage tag, e.g. Seed.",
+      "label": "[Stage]"
+    },
+    "investor_5_tag_sector": {
+      "description": "Investor 5: sector tag, e.g. Fintech.",
+      "label": "[Sector]"
+    },
+    "investor_5_tag_cheque": {
+      "description": "Investor 5: cheque tag, e.g. EUR 250k–1M.",
+      "label": "[Cheque]"
+    },
+    "investor_5_source": {
+      "description": "Investor 5: the signal's source and date.",
+      "label": "[Source · date]"
+    },
+    "investor_6_name": {
+      "description": "Investor 6: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_6_score": {
+      "description": "Investor 6: fit score out of 100.",
+      "label": "[84]"
+    },
+    "investor_6_signal": {
+      "description": "Investor 6: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_6_path": {
+      "description": "Investor 6: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_7_name": {
+      "description": "Investor 7: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_7_score": {
+      "description": "Investor 7: fit score out of 100.",
+      "label": "[83]"
+    },
+    "investor_7_signal": {
+      "description": "Investor 7: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_7_path": {
+      "description": "Investor 7: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_8_name": {
+      "description": "Investor 8: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_8_score": {
+      "description": "Investor 8: fit score out of 100.",
+      "label": "[82]"
+    },
+    "investor_8_signal": {
+      "description": "Investor 8: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_8_path": {
+      "description": "Investor 8: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_9_name": {
+      "description": "Investor 9: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_9_score": {
+      "description": "Investor 9: fit score out of 100.",
+      "label": "[81]"
+    },
+    "investor_9_signal": {
+      "description": "Investor 9: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_9_path": {
+      "description": "Investor 9: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_10_name": {
+      "description": "Investor 10: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_10_score": {
+      "description": "Investor 10: fit score out of 100.",
+      "label": "[80]"
+    },
+    "investor_10_signal": {
+      "description": "Investor 10: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_10_path": {
+      "description": "Investor 10: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_11_name": {
+      "description": "Investor 11: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_11_score": {
+      "description": "Investor 11: fit score out of 100.",
+      "label": "[79]"
+    },
+    "investor_11_signal": {
+      "description": "Investor 11: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_11_path": {
+      "description": "Investor 11: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_12_name": {
+      "description": "Investor 12: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_12_score": {
+      "description": "Investor 12: fit score out of 100.",
+      "label": "[78]"
+    },
+    "investor_12_signal": {
+      "description": "Investor 12: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_12_path": {
+      "description": "Investor 12: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_13_name": {
+      "description": "Investor 13: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_13_score": {
+      "description": "Investor 13: fit score out of 100.",
+      "label": "[77]"
+    },
+    "investor_13_signal": {
+      "description": "Investor 13: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_13_path": {
+      "description": "Investor 13: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_14_name": {
+      "description": "Investor 14: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_14_score": {
+      "description": "Investor 14: fit score out of 100.",
+      "label": "[76]"
+    },
+    "investor_14_signal": {
+      "description": "Investor 14: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_14_path": {
+      "description": "Investor 14: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_15_name": {
+      "description": "Investor 15: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_15_score": {
+      "description": "Investor 15: fit score out of 100.",
+      "label": "[75]"
+    },
+    "investor_15_signal": {
+      "description": "Investor 15: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_15_path": {
+      "description": "Investor 15: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_16_name": {
+      "description": "Investor 16: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_16_score": {
+      "description": "Investor 16: fit score out of 100.",
+      "label": "[74]"
+    },
+    "investor_16_signal": {
+      "description": "Investor 16: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_16_path": {
+      "description": "Investor 16: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_17_name": {
+      "description": "Investor 17: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_17_score": {
+      "description": "Investor 17: fit score out of 100.",
+      "label": "[73]"
+    },
+    "investor_17_signal": {
+      "description": "Investor 17: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_17_path": {
+      "description": "Investor 17: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_18_name": {
+      "description": "Investor 18: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_18_score": {
+      "description": "Investor 18: fit score out of 100.",
+      "label": "[72]"
+    },
+    "investor_18_signal": {
+      "description": "Investor 18: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_18_path": {
+      "description": "Investor 18: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_19_name": {
+      "description": "Investor 19: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_19_score": {
+      "description": "Investor 19: fit score out of 100.",
+      "label": "[71]"
+    },
+    "investor_19_signal": {
+      "description": "Investor 19: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_19_path": {
+      "description": "Investor 19: the way in.",
+      "label": "[Way in]"
+    },
+    "investor_20_name": {
+      "description": "Investor 20: name and fund.",
+      "label": "[Investor] · [Fund]"
+    },
+    "investor_20_score": {
+      "description": "Investor 20: fit score out of 100.",
+      "label": "[70]"
+    },
+    "investor_20_signal": {
+      "description": "Investor 20: the recent signal, dated.",
+      "label": "[Recent signal, dated]"
+    },
+    "investor_20_path": {
+      "description": "Investor 20: the way in.",
+      "label": "[Way in]"
+    },
+    "deck_note_1_title": {
+      "description": "Deck issue 1: a short title.",
+      "label": "[Issue one, e.g. Lead with traction]"
+    },
+    "deck_note_1_detail": {
+      "description": "Deck issue 1: what to change and why investors will ask.",
+      "label": "[What to change and why investors will ask about it.]"
+    },
+    "deck_note_2_title": {
+      "description": "Deck issue 2: a short title.",
+      "label": "[Issue two]"
+    },
+    "deck_note_2_detail": {
+      "description": "Deck issue 2: what to change and why investors will ask.",
+      "label": "[What to change and why.]"
+    },
+    "deck_note_3_title": {
+      "description": "Deck issue 3: a short title.",
+      "label": "[Issue three]"
+    },
+    "deck_note_3_detail": {
+      "description": "Deck issue 3: what to change and why investors will ask.",
+      "label": "[What to change and why.]"
+    }
+  }
+}

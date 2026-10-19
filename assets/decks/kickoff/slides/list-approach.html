@@ -1,0 +1,28 @@
+<section id="list-approach" data-transition="fade" style="background:#FAFAF7;color:#0E0E0C;font-family:'Geist', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:64px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-family:'Geist Mono', 'Courier New', monospace;font-size:24px;color:#8A6500;letter-spacing:3px;text-transform:uppercase">Investor list</p>
+<h2 style="font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-1.5px">{{investor_list_size}} investors, in three tiers, sent up front.</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:24px">
+<div style="flex:1;background:#FFFEFA;border:1px solid #E7E4DA;border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:'Geist Mono', 'Courier New', monospace;font-size:24px;color:#8A6500">TIER A · {{tier_a_count}}</p>
+<h3 style="font-size:40px;font-weight:600">Best fit</h3>
+<p style="font-size:28px;line-height:1.45;color:#4D4B45">Strongest signals and thesis fit. Warm intros asked for these first.</p>
+</div>
+<div style="flex:1;background:#0E0E0C;border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:'Geist Mono', 'Courier New', monospace;font-size:24px;color:#F7C323">TIER B · {{tier_b_count}}</p>
+<h3 style="font-size:40px;font-weight:600;color:#F4F2EC">Good fit</h3>
+<p style="font-size:28px;line-height:1.45;color:#D6D3CA">Clear fit, weaker signal. In the launch batch with tier A.</p>
+</div>
+<div style="flex:1;background:#FFFEFA;border:1px solid #E7E4DA;border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:'Geist Mono', 'Courier New', monospace;font-size:24px;color:#8A6500">TIER C · {{tier_c_count}}</p>
+<h3 style="font-size:40px;font-weight:600">Wider net</h3>
+<p style="font-size:28px;line-height:1.45;color:#4D4B45">Possible fit. Feeds the 5 new investors a week after the batch.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-family:'Geist Mono', 'Courier New', monospace;font-size:24px;color:#6E6B62">Yellowtail Raise · {{client_name}} kickoff</p>
+<p style="font-family:'Geist Mono', 'Courier New', monospace;font-size:24px;color:#6E6B62">06</p>
+</div>
+<aside>The founder reviews the list on {{investor_list_review_date}} and strikes anyone they don't want contacted. New investors with fresh signals are added every week.</aside>
+</section>

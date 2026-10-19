@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "name": "Yellowtail Raise",
+  "practiceName": "Yellowtail Raise",
+  "website": "yellowtail.club",
+  "advisorName": "Jack",
+  "tagline": "Stay fresh. Close fast.",
+  "logo": {
+    "mark": "square",
+    "imageUrl": null,
+    "note": "The default mark is a small accent-coloured square. Set imageUrl to a hosted PNG/SVG to use a real logo in HTML headers and deck covers."
+  },
+  "fonts": {
+    "body": {
+      "base": "Geist",
+      "value": "Geist",
+      "fallback": "Arial"
+    },
+    "mono": {
+      "base": "Geist Mono",
+      "value": "Geist Mono",
+      "fallback": "Courier New"
+    },
+    "display": {
+      "base": "Playfair Display",
+      "value": "Playfair Display",
+      "fallback": "Georgia"
+    },
+    "fallbackNote": "fallback is the safe font each one is drawn in where it is missing: written into the .pptx (--pptx-fonts fallback) and the .docx font table. Pick one close in width, or text reflows.",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Playfair+Display:ital,wght@1,400..700&display=swap"
+  },
+  "colors": [
+    {
+      "role": "accent",
+      "base": "#F7C323",
+      "value": "#F7C323",
+      "note": "Primary brand colour: buttons, highlights, deck accents"
+    },
+    {
+      "role": "accentInk",
+      "base": "#8A6500",
+      "value": "#8A6500",
+      "note": "Accent used as text on light backgrounds (must pass AA on paper)"
+    },
+    {
+      "role": "accentLight",
+      "base": "#F7D774",
+      "value": "#F7D774",
+      "note": "Accent used as text on dark backgrounds"
+    },
+    {
+      "role": "accentSoft",
+      "base": "#FBF1D2",
+      "value": "#FBF1D2",
+      "note": "Pale accent tint for placeholders and badges"
+    },
+    {
+      "role": "accentDeep",
+      "base": "#6B4E00",
+      "value": "#6B4E00",
+      "note": "Dark accent for placeholder text"
+    },
+    {
+      "role": "onAccentMuted",
+      "base": "#3D3000",
+      "value": "#3D3000",
+      "note": "Muted text on accent-coloured slides"
+    },
+    {
+      "role": "onAccentText",
+      "base": "#2A2410",
+      "value": "#2A2410",
+      "note": "Body text on accent-coloured slides; also the dark-mode accent tint background"
+    },
+    {
+      "role": "ink",
+      "base": "#0E0E0C",
+      "value": "#0E0E0C",
+      "note": "Main dark colour: text on light, dark slide backgrounds"
+    },
+    {
+      "role": "inkAlt",
+      "base": "#121210",
+      "value": "#121210",
+      "note": "Text colour in HTML light mode"
+    },
+    {
+      "role": "darkBg",
+      "base": "#0B0B0A",
+      "value": "#0B0B0A",
+      "note": "HTML dark-mode page background"
+    },
+    {
+      "role": "paper",
+      "base": "#FAFAF7",
+      "value": "#FAFAF7",
+      "note": "Light page and slide background"
+    },
+    {
+      "role": "paperRaised",
+      "base": "#FFFEFA",
+      "value": "#FFFEFA",
+      "note": "Cards on light slides"
+    }
+  ],
+  "neutralsNote": "Warm greys (#6E6B62, #4D4B45, #E7E4DA, ...) stay unchanged. To change one, add it to colors with a role name, its base hex and a new value."
+}

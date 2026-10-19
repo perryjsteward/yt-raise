@@ -1,0 +1,311 @@
+<title>Yellowtail Raise Reporting Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Playfair+Display:ital,wght@1,400..600&display=swap">
+<style>
+/* Layout: same shell as the Raise playbook. Left rail of templates, one column of template cards with copy buttons. */
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --surface-2:#F2F0E9; --fg:#121210; --muted:#5E5B53;
+  --line:#E4E1D7; --dash:#B9B5A8; --brand:#F7C323; --brand-ink:#8A6500; --on-brand:#121210; --ph:#FBF1D2; --ph-ink:#6B4E00;
+  --f-body:'Geist','Helvetica Neue',Arial,sans-serif; --f-mono:'Geist Mono',ui-monospace,Menlo,monospace; --f-display:'Playfair Display',Georgia,serif; --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0B0A;--surface:#141412;--surface-2:#1C1B18;--fg:#F2F0EA;--muted:#A9A69C;--line:#2B2A26;--dash:#4A4840;--brand:#F7C323;--brand-ink:#F7C323;--on-brand:#121210;--ph:#2A2410;--ph-ink:#F7D774;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0A;--surface:#141412;--surface-2:#1C1B18;--fg:#F2F0EA;--muted:#A9A69C;--line:#2B2A26;--dash:#4A4840;--brand:#F7C323;--brand-ink:#F7C323;--on-brand:#121210;--ph:#2A2410;--ph-ink:#F7D774;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.logo i{width:18px;height:18px;border-radius:5px;background:var(--brand);display:block}
+.logo span{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grow{flex:1}
+.btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--dash)}
+.shell{max-width:1180px;margin:0 auto;padding-inline:20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+.rail{position:sticky;top:76px;align-self:start;padding-block:40px;max-height:calc(100vh - 80px);overflow:auto}
+.rail p{margin-bottom:10px}
+.rail ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.rail a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--muted)}
+.rail a:hover,.rail a.on{background:var(--surface-2);color:var(--fg)}
+main{min-width:0;padding-block:40px 120px;max-width:820px;display:flex;flex-direction:column;gap:18px}
+.hero{display:flex;flex-direction:column;gap:12px;padding-bottom:18px}
+.hero h1{font-size:clamp(32px,5vw,46px);font-weight:600;letter-spacing:-.025em}
+.hero h1 em{font-family:var(--f-display);font-weight:500;color:var(--brand-ink)}
+.hero .lede{font-size:17px;color:var(--muted);max-width:62ch}
+.legend{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ph{background:var(--ph);color:var(--ph-ink);border-radius:4px;padding:0 3px}
+.group{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:26px 0 2px;display:flex;align-items:center;gap:12px}
+.group::after{content:"";height:1px;flex:1;background:var(--line)}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card-h{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.card h2{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;color:var(--muted)}
+.pill.y{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.use{font-size:15px;color:var(--muted);max-width:66ch}
+.tpl{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.tpl-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.tpl-h span{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer;flex:none}
+.copy.done{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tpl pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--f-body);font-size:15px;line-height:1.65}
+.script{border-left:3px solid var(--brand);background:var(--surface-2);border-radius:0 10px 10px 0;padding:14px 16px;font-size:15px}
+.script b{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:6px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:none}
+td.t{font-family:var(--f-mono);font-size:12.5px;color:var(--brand-ink);white-space:nowrap;width:1%}
+ul.list,ol.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+h3{font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qa{display:flex;flex-direction:column}
+.qa div{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.qa div:first-child{border-top:none;padding-top:0}
+.qa b{font-weight:600}
+.qa p{color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted);display:flex;gap:10px}
+.note::before{content:"!";font-family:var(--f-mono);font-size:12px;flex:none;width:20px;height:20px;border-radius:6px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;margin-top:1px}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:960px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+@media (max-width:560px){.top .hide-sm{display:none}.card{padding:18px}}
+</style>
+<header class="top"><div class="top-in">
+  <a class="logo" href="https://claude.ai/artifact/H86d8Pu3PHhNkKunbxJhwZ" target="_blank" rel="noopener"><i></i>Yellowtail Raise <span>· Reporting kit</span></a>
+  <div class="grow"></div>
+  <a class="btn hide-sm" href="https://claude.ai/artifact/H86d8Pu3PHhNkKunbxJhwZ" target="_blank" rel="noopener">← Playbook</a>
+  <button class="btn" id="theme-btn" type="button" aria-label="Change theme"><span id="theme-label">System</span></button>
+</div></header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Templates"><p class="eyebrow">Templates</p><ol id="rail"></ol></aside>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Stages 07–09 · Report, extend, close</p>
+      <h1>Reporting kit: <em>no surprises.</em></h1>
+      <p class="lede">The Friday report, the renewal emails and the close-out pack. Every client email repeats where they are on the timeline, so dates are never a surprise.</p>
+      <p class="legend"><span class="ph">[Placeholder]</span> = fill in before sending</p>
+    </section>
+
+    <p class="group">07 · Weekly report</p>
+
+    <article class="card" id="weekly-outreach" data-title="Weekly report · outreach">
+      <div class="card-h"><h2>Weekly report · outreach</h2><div class="tags"><span class="pill">Email template</span><span class="pill">Fri · before 15:00 CET</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt-raise:client-update</code> pulls the week from the round's pipeline and its Timeline, as a Gmail draft.</p></div>
+      <p class="use">Same structure every week. The timeline line always comes first, quoting the round's Timeline in Yellowtail (plan end, extension notice), never dates worked out by hand. Once calls start, the call analysis block is the most useful part. Four weeks before the plan ends, add the renewal block from stage 08.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: [Company] raise · [stage] week [n] report</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+[OUTREACH / CALLS] · WEEK [n] OF [n]
+Plan ends [date] · extension decision by [date]
+
+THIS WEEK
+• Launch batch: [number] sent ([date]) · new investors added: [5]
+• Replies: [number] ([interested] interested, [passes] passes)
+• Warm intros: [asked] asked, [made] made
+• First calls: [booked] booked, [held] held · second meetings: [number]
+
+CALL ANALYSIS (from meeting notes and emails)
+• What landed: [point]
+• What to improve: [answer that was weak, and a better version]
+• Prep more for next calls: [recurring question and the data to have ready]
+
+HIGHLIGHTS
+• [Notable reply or booked call, e.g. "Partner at X asked for the data room"]
+• [Pattern in replies]
+
+INVESTOR NOTES
+• [Investor, fund]: [what they said, next step]
+• Passes this week: [investor: reason in a few words]
+
+NEXT WEEK
+• [Tier and number of new investors]
+• Calls to prep: [investor, date]
+• [Any change to messaging]
+
+WHAT WE NEED FROM YOU
+• [e.g. two more call slots on Tuesday, debrief from the call with X]
+
+Jack</pre></div>
+    </article>
+
+    <article class="card" id="weekly-warmup" data-title="Weekly report · warm-up">
+      <div class="card-h"><h2>Weekly report · warm-up</h2><div class="tags"><span class="pill">Email template</span><span class="pill">Plan A, weeks 5–16</span></div></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: [Company] warm-up · week [n] report</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+WARM-UP WEEK [n] OF 12  ·  PLAN WEEK [n] OF 24
+Outreach starts [date] · readiness sign-off on [date]
+
+THIS WEEK
+• Coffee chats held: [number] ([total] of 8–12)
+• Coffee chats booked: [names, dates]
+• Investor update: [sent on date / due on date]
+
+WHAT INVESTORS SAID
+• [Theme one, e.g. "two asked about net revenue retention"]
+• [Theme two]
+
+DECK CHANGES WE SUGGEST
+• [Change, and which conversation it came from]
+
+NEXT WEEK
+• [Chats to prep, update to draft]
+
+WHAT WE NEED FROM YOU
+• [Item]
+
+Jack</pre></div>
+    </article>
+
+    <p class="group">08 · Extension</p>
+
+    <article class="card" id="renewal-line" data-title="Renewal heads-up">
+      <div class="card-h"><h2>Renewal heads-up block</h2><div class="tags"><span class="pill">Report block</span><span class="pill">4 weeks before end</span></div></div>
+      <p class="use">Paste under the timeline line four weeks before the plan ends (month 3 for Raise Now, month 6 for Raise Ready), and in week 2 of every extension month.</p>
+      <div class="tpl"><div class="tpl-h"><span>Report block</span><button class="copy" type="button">Copy</button></div><pre>HEADS-UP: YOUR PLAN ENDS ON [date]
+If the round is still open, the agreement continues month by month at 15,000 DKK. If you'd rather stop, just tell us by [date, 14 days before]. Our recommendation: [continue / close, and one reason]. I'll send the details next week.</pre></div>
+    </article>
+
+    <article class="card" id="decision-email" data-title="Extension decision email">
+      <div class="card-h"><h2>Extension decision email</h2><div class="tags"><span class="pill">Email</span><span class="pill">3 weeks before end</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt-raise:extension</code> drafts this with the pipeline summary and month plan.</p></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: [Company] raise · continue or close?</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Your [3-month / 6-month] plan ends on [date]. Here's where things stand and what I'd suggest.
+
+WHERE WE ARE
+• Investors reached: [total]
+• First calls: [total] · second meetings: [total]
+• Live conversations: [investor names and stage]
+
+MY RECOMMENDATION
+[Continue for one month to work the [number] live conversations and reach [number] new tier-C investors / Close out now, because ...]
+
+IF YOU CONTINUE
+Nothing to sign. The agreement rolls on at 15,000 DKK for [month]. Your month plan is attached: [link].
+
+IF YOU STOP
+We'll send your close-out report and full pipeline export within five working days of [date].
+
+Please let me know by [date, 14 days before the plan ends].
+
+Jack</pre></div>
+    </article>
+
+    <article class="card" id="month-plan" data-title="Month plan">
+      <div class="card-h"><h2>Month plan</h2><div class="tags"><span class="pill">Template</span><span class="pill">Day 1 of each extension month</span></div></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: [Company] · month plan for [Month]</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Here's the plan for [Month] ([start date] to [end date]).
+
+FOCUS
+[One sentence, e.g. "Convert the six live conversations and widen the net to tier-C funds in DACH."]
+
+TARGETS
+• New investors reached: [20+] a week
+• First calls: [target] this month
+• Follow-ups on live conversations: [names]
+
+WHAT CHANGES FROM LAST MONTH
+• [Change]
+
+KEY DATES
+• [date]: [milestone]
+• [date]: next continue-or-close decision
+
+Fee: 15,000 DKK excl. VAT, invoiced today.
+
+Jack</pre></div>
+    </article>
+
+    <p class="group">09 · Close-out</p>
+
+    <article class="card" id="closeout-email" data-title="Close-out email">
+      <div class="card-h"><h2>Close-out email</h2><div class="tags"><span class="pill">Email</span><span class="pill">Within 5 working days</span></div></div>
+      <p class="use">Send with the close-out report and the pipeline export. The report itself is built from the <a href="https://claude.ai/artifact/114i9NQmeRnSCtcJoVxDCv" target="_blank" rel="noopener">close-out report template</a>.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: [Company] raise · close-out report</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Thank you for the last [number] weeks. Here's everything to keep:
+
+• Close-out report: [link]
+• Full investor pipeline (every investor, status and notes): [link]
+
+The short version: we reached [total] investors, booked [total] first calls and [total] second meetings. [Outcome sentence, e.g. "You closed €1.2M of your €1.5M round" or "Three conversations are still live".]
+
+Let's take 30 minutes to go through it and agree who should follow up with whom: [Calendly close-out link]
+
+Jack</pre></div>
+    </article>
+
+    <article class="card" id="closeout-call" data-title="Close-out call">
+      <div class="card-h"><h2>Close-out call agenda</h2><div class="tags"><span class="pill">Agenda</span><span class="pill">30 min</span></div></div>
+      <div class="tablewrap"><table>
+        <tr><td class="t">0–10</td><td><b>The numbers and the outcome.</b> Walk through the report.</td></tr>
+        <tr><td class="t">10–20</td><td><b>Live and warm investors.</b> Agree who follows up with whom, and when.</td></tr>
+        <tr><td class="t">20–25</td><td><b>What we learned.</b> Feedback themes and what to fix before the next round.</td></tr>
+        <tr><td class="t">25–30</td><td><b>Testimonial and referrals.</b> "Who else do you know who's raising in the next six months?"</td></tr>
+      </table></div>
+    </article>
+
+    <article class="card" id="testimonial" data-title="Testimonial and referral ask">
+      <div class="card-h"><h2>Testimonial and referral ask</h2><div class="tags"><span class="pill">Email</span><span class="pill">After the close-out call</span></div></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Two quick questions</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Thanks again, it was a pleasure working on this with you.
+
+Two quick favours, only if you're happy to:
+
+1. Could you answer these in a couple of lines? We'd like to quote you on our site.
+   • What was the raise like before we started?
+   • What changed while we worked together?
+
+2. Do you know one or two founders who plan to raise in the next six months? An intro by email is perfect.
+
+Jack</pre></div>
+    </article>
+
+    <article class="card" id="pipeline-export" data-title="Pipeline export">
+      <div class="card-h"><h2>Pipeline export</h2><div class="tags"><span class="pill">Export</span><span class="pill">CSV or shared view</span></div></div>
+      <p class="use">Export from the client's Yellowtail pipeline. These columns, in this order, so the founder can keep working it in any CRM.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Column</th><th>Example</th></tr></thead>
+        <tr><td>Investor name</td><td>[Name]</td></tr>
+        <tr><td>Fund</td><td>[Fund]</td></tr>
+        <tr><td>Email and LinkedIn</td><td>[Contact details]</td></tr>
+        <tr><td>Tier</td><td>A / B / C</td></tr>
+        <tr><td>Status</td><td>Not contacted / Contacted / Replied / First call / Second meeting / Diligence / Passed / Invested</td></tr>
+        <tr><td>Last contact date</td><td>[date]</td></tr>
+        <tr><td>Notes and pass reason</td><td>[One or two lines]</td></tr>
+        <tr><td>Suggested next step</td><td>[e.g. send the Q1 update in January]</td></tr>
+      </table></div>
+    </article>
+
+    <footer>Yellowtail Raise · Reporting kit · v0.2, Oct 2026</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, modes=['system','light','dark'], labels={system:'System',light:'Light',dark:'Dark'}, mode='system';
+  try{var s=localStorage.getItem('yt-theme');if(modes.indexOf(s)>-1)mode=s;}catch(e){}
+  function apply(){if(mode==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',mode);document.getElementById('theme-label').textContent=labels[mode];}
+  apply();
+  document.getElementById('theme-btn').addEventListener('click',function(){mode=modes[(modes.indexOf(mode)+1)%3];apply();try{localStorage.setItem('yt-theme',mode);}catch(e){}});
+  var rail=document.getElementById('rail'), cards=[].slice.call(document.querySelectorAll('.card[id]'));
+  cards.forEach(function(c){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+c.id;a.textContent=c.dataset.title;li.appendChild(a);rail.appendChild(li);});
+  var links=[].slice.call(rail.querySelectorAll('a'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});});},{rootMargin:'-30% 0px -60% 0px'});cards.forEach(function(c){io.observe(c);});}
+  document.querySelectorAll('.tpl pre').forEach(function(p){p.dataset.raw=p.textContent;p.innerHTML=p.innerHTML.replace(/\[[^\]\n]+\]/g,function(m){return '<span class="ph">'+m+'</span>';});});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var pre=b.closest('.tpl').querySelector('pre'), txt=pre.dataset.raw, h=b.closest('.tpl').querySelector('.tpl-h span').textContent;
+    if(/^.*Subject: /.test(h))txt='Subject: '+h.replace(/^.*Subject: /,'')+'\n\n'+txt;
+    function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1600);}
+    function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    try{navigator.clipboard.writeText(txt).then(ok,fallback);}catch(e){fallback();}
+  });});
+})();
+</script>

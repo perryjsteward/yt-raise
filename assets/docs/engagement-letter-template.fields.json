@@ -1,0 +1,105 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}}; label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "client_legal_name": {
+      "description": "The client company's full legal name.",
+      "label": "[CLIENT LEGAL NAME]"
+    },
+    "client_company_number": {
+      "description": "The client's company registration number.",
+      "label": "[COMPANY NUMBER]"
+    },
+    "client_address": {
+      "description": "The client's registered address.",
+      "label": "[REGISTERED ADDRESS]"
+    },
+    "founder_name": {
+      "description": "The person signing for the client (usually the CEO founder).",
+      "label": "[SIGNATORY NAME]"
+    },
+    "founder_title": {
+      "description": "That signatory's title.",
+      "label": "[SIGNATORY TITLE]"
+    },
+    "founder_email": {
+      "description": "That signatory's email.",
+      "label": "[SIGNATORY EMAIL]"
+    },
+    "provider_legal_name": {
+      "description": "The practice's legal entity (from the Yellowtail Raise profile).",
+      "label": "[YELLOWTAIL LEGAL ENTITY]"
+    },
+    "provider_number": {
+      "description": "The practice's CVR or company number.",
+      "label": "[PROVIDER NUMBER]"
+    },
+    "provider_address": {
+      "description": "The practice's registered address.",
+      "label": "[PROVIDER ADDRESS]"
+    },
+    "advisor_name": {
+      "description": "The advisor signing for the practice.",
+      "label": "[ADVISOR NAME]"
+    },
+    "advisor_title": {
+      "description": "The advisor's title.",
+      "label": "[ADVISOR TITLE]"
+    },
+    "track": {
+      "description": "Raise Now or Raise Ready, as signed in the proposal.",
+      "label": "[Raise Now / Raise Ready]"
+    },
+    "proposal_date": {
+      "description": "The date of the signed proposal.",
+      "label": "[PROPOSAL DATE]"
+    },
+    "track_period": {
+      "description": "3 months (Raise Now) or 6 months (Raise Ready).",
+      "label": "[3 months / 6 months]"
+    },
+    "start_date": {
+      "description": "The engagement's first day. From the round's Timeline in Yellowtail (milestone key: kickoff).",
+      "label": "[START DATE]"
+    },
+    "end_date": {
+      "description": "The track period's last day. From the round's Timeline in Yellowtail (milestone key: plan_end).",
+      "label": "[END DATE]"
+    },
+    "total_fee": {
+      "description": "The track's fixed fee in DKK from the Yellowtail Raise profile.",
+      "label": "[TOTAL FEE]"
+    },
+    "instalment_1": {
+      "description": "Instalment 1 in DKK, due on signing (from the profile).",
+      "label": "[INSTALMENT 1]"
+    },
+    "instalment_2": {
+      "description": "Instalment 2 in DKK (from the profile).",
+      "label": "[INSTALMENT 2]"
+    },
+    "instalment_2_date": {
+      "description": "When instalment 2 falls due: start of Outreach (Raise Now) or Warm-up (Raise Ready), from the round's Timeline.",
+      "label": "[INSTALMENT 2 DATE]"
+    },
+    "instalment_3": {
+      "description": "Instalment 3 in DKK (from the profile).",
+      "label": "[INSTALMENT 3]"
+    },
+    "instalment_3_date": {
+      "description": "When instalment 3 falls due: start of Calls (Raise Now) or Outreach (Raise Ready), from the round's Timeline.",
+      "label": "[INSTALMENT 3 DATE]"
+    },
+    "outreach_inbox": {
+      "description": "Who sends outreach: the Client's inbox, or Yellowtail's inbox on the Client's behalf.",
+      "label": "[OUTREACH INBOX: the Client's inbox / Yellowtail's inbox on the Client's behalf]"
+    },
+    "governing_law": {
+      "description": "The governing law, e.g. Denmark.",
+      "label": "[Denmark]"
+    },
+    "courts": {
+      "description": "The courts for disputes, e.g. Copenhagen.",
+      "label": "[Copenhagen]"
+    }
+  }
+}

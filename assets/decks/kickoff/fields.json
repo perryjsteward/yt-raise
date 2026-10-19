@@ -1,0 +1,165 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}} ({{key|upper}} prints it in capitals); label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "client_name": {
+      "description": "The client company's name (names the output folder).",
+      "label": "[Company]"
+    },
+    "founder_names": {
+      "description": "The founders on the call, e.g. Priya Shah and Tom Berg.",
+      "label": "[Founder names]"
+    },
+    "founder_name": {
+      "description": "The founder who owns the client's to-dos on the next-steps slide.",
+      "label": "[Founder]"
+    },
+    "track": {
+      "description": "Raise Now or Raise Ready, exactly. Decides which timeline slide is kept.",
+      "label": "[Raise Now / Raise Ready]"
+    },
+    "kickoff_date": {
+      "description": "The kickoff call date. From the round's Timeline in Yellowtail (milestone key: kickoff).",
+      "label": "[date]"
+    },
+    "round_amount": {
+      "description": "The round size with currency, e.g. EUR 1.5M.",
+      "label": "[round amount]"
+    },
+    "stage": {
+      "description": "The round's stage: pre-seed, seed, Series A.",
+      "label": "[stage]"
+    },
+    "instrument": {
+      "description": "Priced equity, SAFE, convertible note, or not decided.",
+      "label": "[Instrument]"
+    },
+    "lead_status": {
+      "description": "Lead status in a few words, e.g. none yet, or Northwind leading.",
+      "label": "[status]"
+    },
+    "runway_months": {
+      "description": "Months of runway today, e.g. 14 months.",
+      "label": "[months]"
+    },
+    "target_close": {
+      "description": "The target close. From the round's Timeline in Yellowtail (milestone key: legal_close). Say which date it means if the founder used another.",
+      "label": "[close date]"
+    },
+    "dream_investor_1": {
+      "description": "Dream investor 1: investor and fund (from the questionnaire).",
+      "label": "[Investor, fund]"
+    },
+    "dream_investor_2": {
+      "description": "Dream investor 2.",
+      "label": "[Investor, fund]"
+    },
+    "dream_investor_3": {
+      "description": "Dream investor 3.",
+      "label": "[Investor, fund]"
+    },
+    "never_contact_1": {
+      "description": "Never contact 1: investor and reason.",
+      "label": "[Investor, reason]"
+    },
+    "never_contact_2": {
+      "description": "Never contact 2: investor and reason.",
+      "label": "[Investor, reason]"
+    },
+    "never_contact_3": {
+      "description": "Never contact 3: usually investors already in talks.",
+      "label": "[Already in talks]"
+    },
+    "launch_start": {
+      "description": "Raise Now: the Launch phase's first day. From the round's Timeline in Yellowtail (milestone key: launch).",
+      "label": "[date]"
+    },
+    "launch_end": {
+      "description": "Raise Now: the Launch phase's last day.",
+      "label": "[date]"
+    },
+    "outreach_start": {
+      "description": "First investor sends (launch sign-off). From the round's Timeline in Yellowtail (milestone key: outreach_start).",
+      "label": "[date]"
+    },
+    "outreach_end": {
+      "description": "Raise Now: the Outreach phase's last day.",
+      "label": "[date]"
+    },
+    "calls_start": {
+      "description": "Raise Now: the call window's first day. From the round's Timeline in Yellowtail (milestone key: calls_start).",
+      "label": "[date]"
+    },
+    "calls_end": {
+      "description": "Raise Now: the call window's last day.",
+      "label": "[date]"
+    },
+    "plan_end": {
+      "description": "The day the plan ends (extend or close out). From the round's Timeline in Yellowtail (milestone key: plan_end).",
+      "label": "[date]"
+    },
+    "investor_list_size": {
+      "description": "How many investors on the list, e.g. 180.",
+      "label": "[150–250]"
+    },
+    "tier_a_count": {
+      "description": "Investors in tier A.",
+      "label": "[__]"
+    },
+    "tier_b_count": {
+      "description": "Investors in tier B.",
+      "label": "[__]"
+    },
+    "tier_c_count": {
+      "description": "Investors in tier C.",
+      "label": "[__]"
+    },
+    "investor_list_review_date": {
+      "description": "When the founder reviews the investor list.",
+      "label": "[date]"
+    },
+    "sending_inbox": {
+      "description": "Sending inbox: the founder's inbox, or the advisor on their behalf.",
+      "label": "[Your inbox / Jack on your behalf]"
+    },
+    "investor_booking_link": {
+      "description": "The founder's booking link for investor calls (Calendly or Google appointment page).",
+      "label": "[Calendly link]"
+    },
+    "outreach_approver": {
+      "description": "Who approves messages before they are sent.",
+      "label": "[Name]"
+    },
+    "email_signature": {
+      "description": "Signature and sign-off: name, title, company.",
+      "label": "[Name, title, company]"
+    },
+    "words_to_avoid": {
+      "description": "Words and claims to avoid in outreach.",
+      "label": "[List]"
+    },
+    "warm_intro_sources": {
+      "description": "Who we ask for warm intros: investors, angels, advisors.",
+      "label": "[Investors, angels, advisors]"
+    },
+    "questionnaire_due": {
+      "description": "Onboarding questionnaire due date (three working days after kickoff).",
+      "label": "[date]"
+    },
+    "data_room_due": {
+      "description": "Model and data room access due date.",
+      "label": "[date]"
+    },
+    "warm_intros_due": {
+      "description": "Warm-intro contacts due date.",
+      "label": "[date]"
+    },
+    "deck_feedback_due": {
+      "description": "Written deck feedback due date (the advisor).",
+      "label": "[date]"
+    },
+    "deck_session_date": {
+      "description": "Deck working session date.",
+      "label": "[date]"
+    }
+  }
+}

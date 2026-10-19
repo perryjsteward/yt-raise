@@ -1,0 +1,149 @@
+{
+  "_about": "Placeholders for build_assets.py fields/fill. Each key appears in the asset as {{key}}; label is what the unfilled playbook build shows; optional fields may stay blank.",
+  "fields": {
+    "client_name": {
+      "description": "The client company's name as it is usually written (also names the output folder).",
+      "label": "[Company]"
+    },
+    "client_legal_name": {
+      "description": "The client company's full legal name.",
+      "label": "[Company legal name]"
+    },
+    "founder_name": {
+      "description": "The founder the document is addressed to (the one who signs).",
+      "label": "[Founder name]"
+    },
+    "founder_title": {
+      "description": "That founder's title, e.g. CEO and co-founder.",
+      "label": "[title]"
+    },
+    "advisor_name": {
+      "description": "The advisor's full name (from the Yellowtail Raise profile).",
+      "label": "[Advisor name]"
+    },
+    "track": {
+      "description": "Raise Now or Raise Ready, exactly. Decides which timeline and fee rows are kept.",
+      "label": "[Raise Now / Raise Ready]"
+    },
+    "proposal_date": {
+      "description": "Today's date, the date the proposal is sent.",
+      "label": "[date]"
+    },
+    "valid_until": {
+      "description": "14 days after the proposal date.",
+      "label": "[date, 14 days after the proposal date]"
+    },
+    "start_date": {
+      "description": "The engagement's first day (the kickoff date).",
+      "label": "[start date]"
+    },
+    "end_date": {
+      "description": "The day the plan ends: 3 months after kickoff for Raise Now, 6 for Raise Ready. From the round's Timeline in Yellowtail when the round exists (milestone key: plan_end); otherwise the planned date agreed with the founder.",
+      "label": "[end date]"
+    },
+    "total_fee": {
+      "description": "The track's fixed fee in DKK from the Yellowtail Raise profile, e.g. 65,000. Never invented.",
+      "label": "[total]"
+    },
+    "round_amount": {
+      "description": "The round size with currency, e.g. EUR 1.5M.",
+      "label": "[amount]"
+    },
+    "instrument": {
+      "description": "Priced equity, SAFE, convertible note, or not decided.",
+      "label": "[instrument]"
+    },
+    "stage": {
+      "description": "The round's stage: pre-seed, seed, Series A.",
+      "label": "[stage]"
+    },
+    "target_close": {
+      "description": "The founder's target close date. From the round's Timeline in Yellowtail when the round exists (milestone key: legal_close); otherwise the planned date agreed with the founder.",
+      "label": "[target close date]"
+    },
+    "lead_status": {
+      "description": "One sentence on whether they have a lead and who.",
+      "label": "[One sentence on lead status.]"
+    },
+    "goal_1": {
+      "description": "The founder's first goal for the raise, in their words.",
+      "label": "[Goal one]"
+    },
+    "goal_2": {
+      "description": "Their second goal.",
+      "label": "[Goal two]"
+    },
+    "goal_3": {
+      "description": "Their third goal.",
+      "label": "[Goal three]"
+    },
+    "snapshot_date": {
+      "description": "The date of their Investor Snapshot.",
+      "label": "[date]"
+    },
+    "snapshot_pattern": {
+      "description": "The strongest pattern the Snapshot found, in one phrase.",
+      "label": "[pattern from the Snapshot]"
+    },
+    "weeks_to_outreach": {
+      "description": "Raise Now only: how soon they want investor conversations, e.g. 4 weeks.",
+      "label": "[weeks]"
+    },
+    "months_to_close": {
+      "description": "Raise Ready only: how far away their target close is, e.g. 7 months.",
+      "label": "[months]"
+    },
+    "kickoff_date": {
+      "description": "The kickoff call date. From the round's Timeline in Yellowtail when the round exists (milestone key: kickoff); otherwise the planned date agreed with the founder.",
+      "label": "[date]"
+    },
+    "launch_start": {
+      "description": "Raise Now: the Launch phase's first day. From the round's Timeline in Yellowtail when the round exists (milestone key: launch); otherwise the planned date agreed with the founder.",
+      "label": "[date]"
+    },
+    "launch_end": {
+      "description": "Raise Now: the Launch phase's last day (the day before outreach starts).",
+      "label": "[date]"
+    },
+    "sprint_start": {
+      "description": "Raise Ready: the Readiness Sprint's first day (usually the kickoff date).",
+      "label": "[date]"
+    },
+    "sprint_end": {
+      "description": "Raise Ready: the Readiness Sprint's last day (end of week 4).",
+      "label": "[date]"
+    },
+    "warmup_start": {
+      "description": "Raise Ready: Warm-up's first day (week 5).",
+      "label": "[date]"
+    },
+    "warmup_end": {
+      "description": "Raise Ready: Warm-up's last day (end of week 16).",
+      "label": "[date]"
+    },
+    "outreach_start": {
+      "description": "The first investor sends. From the round's Timeline in Yellowtail when the round exists (milestone key: outreach_start); otherwise the planned date agreed with the founder.",
+      "label": "[date]"
+    },
+    "outreach_end": {
+      "description": "The last day of the Outreach phase (the day before calls start).",
+      "label": "[date]"
+    },
+    "calls_start": {
+      "description": "The first day of the two-week call window. From the round's Timeline in Yellowtail when the round exists (milestone key: calls_start); otherwise the planned date agreed with the founder.",
+      "label": "[date]"
+    },
+    "calls_end": {
+      "description": "The last day of the call window.",
+      "label": "[date]"
+    },
+    "negotiation_start": {
+      "description": "The planned start of negotiation support.",
+      "label": "[date]"
+    },
+    "negotiation_end": {
+      "description": "The planned end of negotiation support (about 2–3 days later).",
+      "label": "[date]"
+    }
+  }
+}

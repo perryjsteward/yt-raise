@@ -1,0 +1,468 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Playfair+Display:ital,wght@1,400..600&display=swap">
+<style>
+/* Layout: same shell as the Raise playbook. Left rail of templates, one column of template cards with copy buttons. */
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --surface-2:#F2F0E9; --fg:#121210; --muted:#5E5B53;
+  --line:#E4E1D7; --dash:#B9B5A8; --brand:#F7C323; --brand-ink:#8A6500; --on-brand:#121210; --ph:#FBF1D2; --ph-ink:#6B4E00;
+  --f-body:'Geist','Helvetica Neue',Arial,sans-serif; --f-mono:'Geist Mono',ui-monospace,Menlo,monospace; --f-display:'Playfair Display',Georgia,serif; --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0B0A;--surface:#141412;--surface-2:#1C1B18;--fg:#F2F0EA;--muted:#A9A69C;--line:#2B2A26;--dash:#4A4840;--brand:#F7C323;--brand-ink:#F7C323;--on-brand:#121210;--ph:#2A2410;--ph-ink:#F7D774;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0A;--surface:#141412;--surface-2:#1C1B18;--fg:#F2F0EA;--muted:#A9A69C;--line:#2B2A26;--dash:#4A4840;--brand:#F7C323;--brand-ink:#F7C323;--on-brand:#121210;--ph:#2A2410;--ph-ink:#F7D774;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.logo i{width:18px;height:18px;border-radius:5px;background:var(--brand);display:block}
+.logo span{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grow{flex:1}
+.btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--dash)}
+.shell{max-width:1180px;margin:0 auto;padding-inline:20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+.rail{position:sticky;top:76px;align-self:start;padding-block:40px;max-height:calc(100vh - 80px);overflow:auto}
+.rail p{margin-bottom:10px}
+.rail ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.rail a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--muted)}
+.rail a:hover,.rail a.on{background:var(--surface-2);color:var(--fg)}
+main{min-width:0;padding-block:40px 120px;max-width:820px;display:flex;flex-direction:column;gap:18px}
+.hero{display:flex;flex-direction:column;gap:12px;padding-bottom:18px}
+.hero h1{font-size:clamp(32px,5vw,46px);font-weight:600;letter-spacing:-.025em}
+.hero h1 em{font-family:var(--f-display);font-weight:500;color:var(--brand-ink)}
+.hero .lede{font-size:17px;color:var(--muted);max-width:62ch}
+.legend{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ph{background:var(--ph);color:var(--ph-ink);border-radius:4px;padding:0 3px}
+.group{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:26px 0 2px;display:flex;align-items:center;gap:12px}
+.group::after{content:"";height:1px;flex:1;background:var(--line)}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card-h{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.card h2{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;color:var(--muted)}
+.pill.y{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.use{font-size:15px;color:var(--muted);max-width:66ch}
+.tpl{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.tpl-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.tpl-h span{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer;flex:none}
+.copy.done{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tpl pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--f-body);font-size:15px;line-height:1.65}
+.script{border-left:3px solid var(--brand);background:var(--surface-2);border-radius:0 10px 10px 0;padding:14px 16px;font-size:15px}
+.script b{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:6px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:none}
+td.t{font-family:var(--f-mono);font-size:12.5px;color:var(--brand-ink);white-space:nowrap;width:1%}
+ul.list,ol.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+h3{font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qa{display:flex;flex-direction:column}
+.qa div{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.qa div:first-child{border-top:none;padding-top:0}
+.qa b{font-weight:600}
+.qa p{color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted);display:flex;gap:10px}
+.note::before{content:"!";font-family:var(--f-mono);font-size:12px;flex:none;width:20px;height:20px;border-radius:6px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;margin-top:1px}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:960px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+@media (max-width:560px){.top .hide-sm{display:none}.card{padding:18px}}
+</style>
+<header class="top"><div class="top-in">
+  <a class="logo" href="https://claude.ai/artifact/H86d8Pu3PHhNkKunbxJhwZ" target="_blank" rel="noopener"><i></i>Yellowtail Raise <span>· Delivery kit</span></a>
+  <div class="grow"></div>
+  <a class="btn hide-sm" href="https://claude.ai/artifact/H86d8Pu3PHhNkKunbxJhwZ" target="_blank" rel="noopener">← Playbook</a>
+  <button class="btn" id="theme-btn" type="button" aria-label="Change theme"><span id="theme-label">System</span></button>
+</div></header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Templates"><p class="eyebrow">Templates</p><ol id="rail"></ol></aside>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Stages 05–06 · Kickoff to outreach</p>
+      <h1>Delivery kit: <em>run the raise.</em></h1>
+      <p class="lede">Everything Jack sends and runs once a client has signed: the welcome pack, kickoff, readiness work, warm-up and the weekly outreach engine.</p>
+      <p class="legend"><span class="ph">[Placeholder]</span> = fill in before sending</p>
+    </section>
+
+    <p class="group">05 · Onboarding and kickoff</p>
+
+    <article class="card" id="welcome" data-title="Welcome email">
+      <div class="card-h"><h2>Welcome email</h2><div class="tags"><span class="pill">Email</span><span class="pill">On signing</span></div></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Welcome to Yellowtail Raise, [Company]</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Thanks for signing. We're looking forward to running this raise with you.
+
+Four things for this week:
+
+1. Book your 90-minute kickoff: [Calendly kickoff link]. Please pick a slot before [date, within 5 working days].
+2. Fill in the onboarding questionnaire, attached to this email (or [Drive link] if we shared it there). It takes about 30 minutes and is due three working days after kickoff.
+3. Share access to your deck, model and data room (view is fine). We use it to build a private AI brain on your business, so we can answer investor questions accurately and fast.
+4. List your current investors and advisors in the questionnaire. They're our best source of warm intros.
+
+And one small ask: forward me two or three emails you've written to investors or customers, so outreach from your inbox sounds like you.
+
+How we'll work together:
+• Updates come by email, with a full report every Friday.
+• Calls are booked through Calendly with Google Meet links.
+• Your first investor outreach is planned for [date].
+
+Your first invoice is attached and due before kickoff.
+
+Jack
+Yellowtail Raise · yellowtail.club</pre></div>
+    </article>
+
+    <article class="card" id="kickoff-script" data-title="Kickoff agenda and script">
+      <div class="card-h"><h2>Kickoff agenda and script</h2><div class="tags"><span class="pill">Script</span><span class="pill">90 min</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt-raise:kickoff-prep</code> builds the kickoff pack and slide text, and lists the questionnaire gaps.</p></div>
+      <p class="use">Share the kickoff deck on screen. Leave the call with decisions on investors to exclude, the sending inbox and the launch date.</p>
+      <div class="tablewrap"><table>
+        <tr><td class="t">0–5</td><td><b>Intros and roles.</b> "Who will take investor calls? Who approves messages? Who signs off the investor list?"</td></tr>
+        <tr><td class="t">5–20</td><td><b>Goals and warm intros.</b> Walk through their current investors and advisors: who can introduce whom? Then goals: "What does a great outcome look like by [close date]? Which investors would be a dream? Who must we never contact, and why?"</td></tr>
+        <tr><td class="t">20–35</td><td><b>Questionnaire gaps.</b> Walk through what's missing or unclear. Agree who sends what, by when.</td></tr>
+        <tr><td class="t">35–50</td><td><b>Deck first read.</b> Share your top three reactions. Book the working session.</td></tr>
+        <tr><td class="t">50–65</td><td><b>Investor list approach.</b> Tiers A/B/C, exclusions, conversations already under way. "We start with tier B to test the message."</td></tr>
+        <tr><td class="t">65–75</td><td><b>Outreach setup.</b> "Do we send from your inbox or from me on your behalf? Here's your Calendly link for investor calls. What's your signature?"</td></tr>
+        <tr><td class="t">75–85</td><td><b>Timeline and reporting.</b> Show the dated plan. "You'll get a report every Friday. Email is our default; Calendly for calls."</td></tr>
+        <tr><td class="t">85–90</td><td><b>Next steps.</b> Confirm the working session date, the questionnaire deadline and the launch date.</td></tr>
+      </table></div>
+    </article>
+
+    <article class="card" id="kickoff-recap" data-title="Kickoff recap">
+      <div class="card-h"><h2>Kickoff recap and timeline</h2><div class="tags"><span class="pill">Email</span><span class="pill">Same day</span></div></div>
+      <p class="use">Quote the dates from the round's Timeline in Yellowtail (kickoff, launch, outreach start, calls start, lead term sheet, lead committed, legal close, plan end, extension notice). If the call moved one, change the milestone first, with the reason.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Kickoff recap and your timeline</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Great kickoff today. Here's what we agreed.
+
+Decisions
+• Outreach goes from [your inbox / Jack on your behalf].
+• Investors to exclude: [list].
+• Dream investors to prioritise: [list].
+
+Your timeline
+• [date]: deck working session
+• [date]: investor list ready for your review
+• [date]: launch sign-off and first sends
+• [date]: block ends · extension decision by [date]
+
+What we need from you
+• Onboarding questionnaire by [date]
+• Model and data room access by [date]
+• [Any other action]
+
+First Friday report arrives on [date].
+
+Jack</pre></div>
+    </article>
+
+    <p class="group">06 · Used in both plans</p>
+
+    <article class="card" id="deck-feedback" data-title="Deck feedback template">
+      <div class="card-h"><h2>Deck feedback template</h2><div class="tags"><span class="pill">Template</span><span class="pill">Plan A + B</span></div></div>
+      <p class="use">Send as a doc or email before the working session. Lead with the three fixes that matter most; the slide-by-slide notes come after.</p>
+      <div class="tpl"><div class="tpl-h"><span>Deck feedback · [Company] · [date]</span><button class="copy" type="button">Copy</button></div><pre>Overall
+[Two sentences: what an investor will understand after 60 seconds, and what they won't.]
+
+Top three fixes
+1. [Fix] · why: [the question investors will ask]
+2. [Fix] · why: [...]
+3. [Fix] · why: [...]
+
+Slide by slide
+Slide [n] · [title] · keep / change / cut · [note]
+Slide [n] · [title] · keep / change / cut · [note]
+
+Questions investors will ask that the deck doesn't answer
+• [Question]
+• [Question]
+
+Next step: working session on [date] to agree the changes.</pre></div>
+    </article>
+
+    <article class="card" id="metrics-checklist" data-title="Metrics and data room">
+      <div class="card-h"><h2>Metrics and data room checklist</h2><div class="tags"><span class="pill">Checklist</span><span class="pill">Plan A + B</span></div></div>
+      <p class="use">Go through this in the sprint. Ticking it off before launch means no investor call stalls waiting for a document.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Item</th><th>Pre-seed</th><th>Seed</th><th>Series A</th></tr></thead>
+        <tr><td>Pitch deck and one-page teaser</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Cap table</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Company documents (incorporation, articles, shareholder agreement)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Founder bios and team plan</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Use of funds and milestones</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Monthly revenue, customers and growth</td><td>If any</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Financial model with 18–24 month plan</td><td>Simple</td><td>Yes</td><td>Detailed</td></tr>
+        <tr><td>Unit economics (CAC, payback, gross margin)</td><td>—</td><td>Early view</td><td>Yes</td></tr>
+        <tr><td>Retention or cohort data</td><td>—</td><td>If available</td><td>Yes</td></tr>
+        <tr><td>Customer references or case studies</td><td>—</td><td>Helpful</td><td>Yes</td></tr>
+        <tr><td>Material contracts and IP assignments</td><td>—</td><td>Helpful</td><td>Yes</td></tr>
+      </table></div>
+    </article>
+
+    <article class="card" id="signoff" data-title="Launch sign-off">
+      <div class="card-h"><h2>Launch and readiness sign-off</h2><div class="tags"><span class="pill">Checklist</span><span class="pill">End of sprint</span></div></div>
+      <p class="use">Use at the end of the Launch Sprint (Plan B) and at the end of Warm-up (Plan A). Outreach starts only once the founder confirms by email.</p>
+      <ul class="list">
+        <li>Story and deck are final and shared as a view-only link.</li>
+        <li>AI brain built from the data room and tested on ten likely investor questions.</li>
+        <li>Warm-intro asks drafted for current investors and advisors.</li>
+        <li>Outreach messages and follow-ups approved by the founder.</li>
+        <li>Investor list approved, with exclusions removed and tiers agreed.</li>
+        <li>At least six call slots a week open in the founder's Calendly.</li>
+        <li>Sending inbox set up and tested, signature in place.</li>
+        <li>Data room has the checklist items for this stage.</li>
+      </ul>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Ready to launch on [date]?</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Everything is in place for outreach:
+• Deck: [link]
+• Messages: [link]
+• Investor list: [number] investors, tiered A/B/C: [link]
+
+If you're happy, reply "approved" and we'll send the launch batch of [number] investors on [date], with the warm-intro asks going out the same day. From then on the targets in your agreement apply.
+
+Jack</pre></div>
+    </article>
+
+    <article class="card" id="ai-brain" data-title="AI brain setup">
+      <div class="card-h"><h2>AI brain setup</h2><div class="tags"><span class="pill">Setup</span><span class="pill">Launch</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt:data-room</code> saves it as the "Data room index" note; replies, briefs and Q&amp;A answer from it.</p></div>
+      <p class="use">A private knowledge base on the client's business, built from their data room. It lets you answer investor questions accurately within 24 hours and powers the "likely questions" part of every prep brief.</p>
+      <h3>Collect</h3>
+      <ul class="list">
+        <li>Deck, teaser, financial model and the latest monthly numbers</li>
+        <li>Data room documents: cap table, company docs, customer contracts and case studies</li>
+        <li>The onboarding questionnaire and kickoff notes</li>
+        <li>Founder answers to the ten questions investors ask most (record a 30-minute call if easier)</li>
+      </ul>
+      <h3>Rules</h3>
+      <ul class="list">
+        <li>Use it to draft answers; Jack checks every reply before it goes out.</li>
+        <li>Never share a number or document an investor hasn't been cleared to see.</li>
+        <li>If the brain doesn't know, ask the founder. Never guess.</li>
+        <li>Delete the client's material at close-out, as the agreement says.</li>
+      </ul>
+    </article>
+
+    <article class="card" id="tooling" data-title="Outreach tooling">
+      <div class="card-h"><h2>Outreach tooling</h2><div class="tags"><span class="pill">Setup</span><span class="pill">One-off</span></div></div>
+      <p class="use">Recommended setup: Hunter for finding and verifying investor emails, and Hunter Campaigns (or the founder's own inbox) for sending. Campaigns sends from a connected Gmail or Outlook account, with follow-ups, scheduling and open tracking. It is email-only: no LinkedIn steps.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Job</th><th>Tool</th><th>Notes</th></tr></thead>
+        <tr><td>Find an investor's email</td><td><code>/yt:find-contacts</code> (Hunter, through Yellowtail)</td><td>Finds and verifies the email and saves it on the person in Yellowtail.</td></tr>
+        <tr><td>Check it before sending</td><td>Hunter verifier (automatic)</td><td>Only send to addresses marked verified in Yellowtail.</td></tr><tr><td>Load the batch into Hunter</td><td><code>/yt:export-list &lt;list&gt; hunter</code></td><td>Sends the tier list to a Hunter leads list; flags anyone without a verified email.</td></tr>
+        <tr><td>Send the batch and follow-ups</td><td>Hunter Campaigns from the agreed inbox</td><td>One campaign per client. Set follow-ups at days 4 and 10.</td></tr>
+        <tr><td>LinkedIn touches</td><td>Manual, from Jack's or the founder's profile</td><td>Use the LinkedIn note from the sales kit.</td></tr>
+      </table></div>
+      <p class="note">Check Hunter's current plans before choosing one. Warm up any new sending inbox before the launch batch, and keep daily send volumes modest.</p>
+    </article>
+
+    <p class="group">06A · Plan A · Raise Ready</p>
+
+    <article class="card" id="coffee-chat" data-title="Coffee-chat request">
+      <div class="card-h"><h2>Coffee-chat request</h2><div class="tags"><span class="pill">Email</span><span class="pill">Warm-up</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt:draft-outreach</code> personalises the opening line from Yellowtail signals.</p></div>
+      <p class="use">Frame it as feedback with no ask. Send from the founder. Aim for 8–12 chats across the Warm-up phase.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: 20 minutes of feedback on [Company]?</span><button class="copy" type="button">Copy</button></div><pre>Hi [Investor first name],
+
+[Personal line: their recent post, investment or talk, and why it caught your eye.]
+
+I'm the founder of [Company]. We [one-line description] and have [one proof point].
+
+We're not raising yet; we plan to in [month]. Before then I'd value 20 minutes of honest feedback from someone who knows [sector] as well as you do. No pitch, no ask.
+
+Would you be open to a short call? Here's my calendar: [Calendly link]
+
+[Founder name]</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>Founder brief before each coffee chat</span><button class="copy" type="button">Copy</button></div><pre>[Investor] · [Fund] · [date, time]
+Why them: [one line]
+What they've backed recently: [companies]
+What they've said publicly: [signal, dated]
+Ask them: what would make this a fund-able company for you in [month]?
+Don't: ask for money or send the deck unless they ask.</pre></div>
+    </article>
+
+    <article class="card" id="investor-update" data-title="Monthly investor update">
+      <div class="card-h"><h2>Monthly investor update</h2><div class="tags"><span class="pill">Template</span><span class="pill">First week of the month</span></div></div>
+      <p class="use">Sent from the founder to the tier-A list and everyone met in coffee chats. Short, honest and regular beats long and polished.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: [Company] update · [Month]</span><button class="copy" type="button">Copy</button></div><pre>Hi [first name],
+
+A quick update on [Company] for [Month].
+
+Highlights
+• [Win one, with a number]
+• [Win two]
+
+Numbers
+• Revenue: [figure] ([change] vs last month)
+• Customers: [figure]
+• [One more metric that matters]
+
+Lowlight
+• [One honest challenge and what we're doing about it]
+
+How you can help
+• [One specific ask: an intro, a hire, a customer]
+
+We plan to raise in [month]. I'll keep you posted.
+
+[Founder name]</pre></div>
+    </article>
+
+    <p class="group">06B · Plan B · Raise Now</p>
+
+    <article class="card" id="outreach-sequence" data-title="Investor outreach sequence">
+      <div class="card-h"><h2>Investor outreach sequence</h2><div class="tags"><span class="pill">Email sequence</span><span class="pill">3 touches</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt:draft-outreach</code> writes each message from the investor's signals; <code style="font-family:var(--f-mono)">/yt:export-list</code> loads the batch into Hunter.</p></div>
+      <p class="use">Every first message has four parts: signal, fit, proof, ask. Never send one without a real signal. Send the whole launch batch in outreach week 1, then add 5 new investors a week.</p>
+      <div class="tpl"><div class="tpl-h"><span>Touch 1 · Launch batch, week 1 · Subject: [Stage] [sector], after your [post / investment in X]</span><button class="copy" type="button">Copy</button></div><pre>Hi [Investor first name],
+
+[Signal: your post on Tuesday about X / your recent investment in Y] stood out. [Company] [one-line description], and [why it fits their thesis or portfolio].
+
+We're raising a [amount] [stage] after reaching [traction]. [One more proof point.]
+
+Worth 20 minutes next week? Pick any time here: [Calendly link]
+
+[Founder name or "Jack, on behalf of [Founder name]"]</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>Touch 2 · Day 4 · reply in thread</span><button class="copy" type="button">Copy</button></div><pre>Hi [first name], one more data point since my last note: [new metric, customer win or milestone].
+
+Happy to send the deck if that's easier than a call.</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>Touch 3 · Day 10 · reply in thread</span><button class="copy" type="button">Copy</button></div><pre>Hi [first name], I'll leave it here. If [Company] isn't a fit for [Fund] right now, a one-word reply helps us a lot. And if someone in your network would be a better match, I'd be grateful for the pointer.</pre></div>
+    </article>
+
+    <article class="card" id="warm-intros" data-title="Warm-intro request">
+      <div class="card-h"><h2>Warm-intro request</h2><div class="tags"><span class="pill">Email</span><span class="pill">Same campaign as the batch</span></div></div>
+      <p class="use">Sent on the same day as the launch batch, from the founder, to current investors, advisors and friendly founders. One email per person, naming two or three specific investors they know.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Two intros for our [round]?</span><button class="copy" type="button">Copy</button></div><pre>Hi [first name],
+
+We've just opened our [amount] [stage] round. [One line of momentum, e.g. "We've doubled revenue since our last update."]
+
+You know [Investor 1] at [Fund] and [Investor 2] at [Fund], and both look like a great fit: [one line on why]. Would you be open to introducing us?
+
+I've written a short forwardable blurb below to save you time.
+
+Thanks so much,
+[Founder name]
+
+---
+[Company] [one-line description]. Raising [amount] [stage] after [traction]. Deck: [view-only link]</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>P.S. line for the investor outreach sequence</span><button class="copy" type="button">Copy</button></div><pre>P.S. If [Company] isn't right for [Fund], is there another investor you'd suggest we speak to? An intro would mean a lot.</pre></div>
+    </article>
+
+    <article class="card" id="pre-call-brief" data-title="Pre-call investor brief">
+      <div class="card-h"><h2>Pre-call investor brief</h2><div class="tags"><span class="pill y">Our standout</span><span class="pill">Template</span><span class="pill">Day before each call</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt:call-prep</code> fills this from Yellowtail and the AI brain.</p></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Brief: [Investor], [Fund] · [day, time]</span><button class="copy" type="button">Copy</button></div><pre>Who: [Name], [role] at [Fund] · [LinkedIn]
+Fund: [size, stage, typical cheque, leads or follows]
+Still active? [last known deal and date; flag if over 18 months ago]
+Recent investments: [three companies, dated]
+Portfolio conflicts: [any competitor they back, or "none found"]
+What they've said lately: [signal, dated, with link]
+Why they took the call: [their reply, in one line]
+
+Likely questions, with suggested answers from your AI brain
+• [Question] → [answer, with the number to quote]
+• [Question] → [answer]
+• [Question] → [answer]
+
+Watch out for: [a weak spot they are likely to probe, and how to handle it]
+
+Your goal for this call: [e.g. get a second meeting with the partner / understand their timeline]
+
+After the call: send us two lines on how it went.</pre></div>
+    </article>
+
+    <article class="card" id="call-analysis" data-title="Post-call analysis">
+      <div class="card-h"><h2>Post-call analysis</h2><div class="tags"><span class="pill">Template</span><span class="pill">Same day as each call</span></div><p style="width:100%;font-size:13px;color:var(--muted)">Run: <code style="font-family:var(--f-mono)">/yt:call-summary</code> reads the meeting notes and email thread.</p></div>
+      <p class="use">Built from the call's meeting notes and the email thread. Send it to the founder the same day, and roll the patterns into Friday's report.</p>
+      <div class="tpl"><div class="tpl-h"><span>Subject: After your call with [Investor], [Fund]</span><button class="copy" type="button">Copy</button></div><pre>How it went: [one line: warm, neutral or cool, and why]
+
+What landed
+• [Point that got a strong reaction]
+
+What to improve
+• [Answer that was weak or unclear, and a better version]
+
+Prep more for next calls
+• [Question that keeps coming up, and the data to have ready]
+
+Next step with [Investor]: [e.g. send the data room by Thursday; second meeting with the partner]
+We'll: [what Jack will do]  ·  You'll: [what the founder will do]</pre></div>
+    </article>
+
+    <article class="card" id="investor-replies" data-title="Investor replies">
+      <div class="card-h"><h2>Investor reply templates</h2><div class="tags"><span class="pill">Email</span><span class="pill">Within 24 hours</span></div></div>
+      <p class="use">Draft answers to investor questions from the AI brain, check them, then send. If it can't answer, ask the founder before replying.</p>
+      <div class="tpl"><div class="tpl-h"><span>Interested</span><button class="copy" type="button">Copy</button></div><pre>Thanks [first name], great to hear. Here's [Founder name]'s calendar for a 30-minute call: [Calendly link]. I'll send the deck ahead of time.</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>Send more info</span><button class="copy" type="button">Copy</button></div><pre>Of course. Here's the deck: [view-only link]. The short version: [two lines of traction and the round]. Happy to set up a call whenever suits: [Calendly link].</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>Not now</span><button class="copy" type="button">Copy</button></div><pre>Understood, thanks for letting us know. Would it be OK to send you a short update in [month]? And if there's a milestone that would change your view, I'd love to hear it.</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>Pass · ask why</span><button class="copy" type="button">Copy</button></div><pre>Thanks for the quick answer, that's genuinely helpful. If you have a moment, what was the main reason? One line is plenty, and it helps [Founder name] sharpen the pitch.</pre></div>
+    </article>
+
+    <article class="card" id="pitch-reset" data-title="Pitch reset session">
+      <div class="card-h"><h2>Pitch reset session</h2><div class="tags"><span class="pill">Agenda</span><span class="pill">60 min, free</span></div></div>
+      <p class="use">Triggered if fewer than 4 first calls are booked by the end of outreach week 2. Mention it in that week's report.</p>
+      <div class="tablewrap"><table>
+        <tr><td class="t">0–10</td><td><b>What we saw.</b> Reply rates by tier, the reasons investors gave, which messages got answers.</td></tr>
+        <tr><td class="t">10–30</td><td><b>Message rework.</b> New subject lines and openings, a sharper proof point, a tighter ask.</td></tr>
+        <tr><td class="t">30–45</td><td><b>Deck opening.</b> The first three slides, rewritten around what investors asked about.</td></tr>
+        <tr><td class="t">45–55</td><td><b>Re-tier the list.</b> Move investors up or down; add new ones from fresh signals.</td></tr>
+        <tr><td class="t">55–60</td><td><b>Agree changes</b> and the date the new messages go out.</td></tr>
+      </table></div>
+      <div class="tpl"><div class="tpl-h"><span>Subject: Let's sharpen the pitch</span><button class="copy" type="button">Copy</button></div><pre>Hi [First name],
+
+Two weeks into outreach, we've booked [number] first calls, below the 4 we aim for by now. As promised in our agreement, let's do a free 60-minute pitch reset to rework the messages and the deck opening.
+
+Here's my calendar: [Calendly working-session link]. I'll bring the reply data and the reasons investors have given.
+
+Jack</pre></div>
+    </article>
+
+    <article class="card" id="negotiation" data-title="Negotiation support">
+      <div class="card-h"><h2>Negotiation support</h2><div class="tags"><span class="pill">Template</span><span class="pill">2–3 days per term sheet</span></div></div>
+      <p class="use">When a term sheet arrives: compare it, keep the other interested investors warm, and chase it to signature. The founder's lawyer does the legal review; we never negotiate in the founder's name.</p>
+      <div class="tpl"><div class="tpl-h"><span>Term comparison · [Company]</span><button class="copy" type="button">Copy</button></div><pre>Term · [Investor A] · [Investor B] · Typical at [stage]
+Amount · [ ] · [ ] · [ ]
+Pre-money valuation · [ ] · [ ] · [ ]
+Instrument · [ ] · [ ] · [ ]
+Board seat · [ ] · [ ] · [ ]
+Liquidation preference · [ ] · [ ] · [ ]
+Option pool · [ ] · [ ] · [ ]
+Other terms to flag · [ ] · [ ] ·
+Lawyer's comments · [ ] · [ ] ·</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>To other interested investors · Subject: Update on [Company]'s round</span><button class="copy" type="button">Copy</button></div><pre>Hi [first name], a quick update: we've received a term sheet for our [round] and expect to decide by [date]. You mentioned interest when we spoke on [date]. If you'd like to take part, could we talk this week?
+
+[Founder name]</pre></div>
+      <div class="tpl"><div class="tpl-h"><span>To the lead investor · Subject: Next steps on the term sheet</span><button class="copy" type="button">Copy</button></div><pre>Hi [first name], thanks again for the term sheet. Our lawyer, [name], has a few comments, attached. Could we aim to agree final terms by [date] and sign by [date]?
+
+[Founder name]</pre></div>
+    </article>
+
+    <footer>Yellowtail Raise · Delivery kit · v0.3, Oct 2026</footer>
+  </main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, modes=['system','light','dark'], labels={system:'System',light:'Light',dark:'Dark'}, mode='system';
+  try{var s=localStorage.getItem('yt-theme');if(modes.indexOf(s)>-1)mode=s;}catch(e){}
+  function apply(){if(mode==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',mode);document.getElementById('theme-label').textContent=labels[mode];}
+  apply();
+  document.getElementById('theme-btn').addEventListener('click',function(){mode=modes[(modes.indexOf(mode)+1)%3];apply();try{localStorage.setItem('yt-theme',mode);}catch(e){}});
+  var rail=document.getElementById('rail'), cards=[].slice.call(document.querySelectorAll('.card[id]'));
+  cards.forEach(function(c){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+c.id;a.textContent=c.dataset.title;li.appendChild(a);rail.appendChild(li);});
+  var links=[].slice.call(rail.querySelectorAll('a'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});});},{rootMargin:'-30% 0px -60% 0px'});cards.forEach(function(c){io.observe(c);});}
+  document.querySelectorAll('.tpl pre').forEach(function(p){p.dataset.raw=p.textContent;p.innerHTML=p.innerHTML.replace(/\[[^\]\n]+\]/g,function(m){return '<span class="ph">'+m+'</span>';});});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var pre=b.closest('.tpl').querySelector('pre'), txt=pre.dataset.raw, h=b.closest('.tpl').querySelector('.tpl-h span').textContent;
+    if(/^.*Subject: /.test(h))txt='Subject: '+h.replace(/^.*Subject: /,'')+'\n\n'+txt;
+    function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1600);}
+    function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    try{navigator.clipboard.writeText(txt).then(ok,fallback);}catch(e){fallback();}
+  });});
+})();
+</script>
