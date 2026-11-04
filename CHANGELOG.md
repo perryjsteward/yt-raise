@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 0.14.0 (4 Nov 2026)
+
+- **The desk moved to `yt-admin`** (Yellowtail Admin, `perryjsteward/yt-admin`): `/signal-intake` and `/backfill-deal-signals` are gone from here; install `yt-admin@yellowtail-admin` for them. This plugin stays on the Yellowtail Admin connector (`/api/mcp/admin`), which now answers platform admins only.
+
 ## 0.13.2 (19 Oct 2026)
 
 - Lives in its own private `perryjsteward/yt-raise` repository, with the `yellowtail-raise` marketplace at the root. Plugin source, validation and releases are independent of the app repository. Command names and existing practice files are preserved.

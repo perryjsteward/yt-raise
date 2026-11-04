@@ -62,12 +62,8 @@ Outreach to founders you want as clients is `/prospect-outreach` here; outreach 
 | `customise-playbook` | Changes the process, scripts, slides or templates by chat, as your own copies in `.yt-raise/overrides/`; `diff`, `check` after a plugin update, `reset` |
 | `export-assets` | The decks as editable .pptx and the documents as .docx, as a folder or zip, and into Drive on approval |
 
-**Desk** (Yellowtail platform admins only; anyone else is told so and nothing runs)
-
-| Command | Does |
-| --- | --- |
-| `signal-intake` | Event notes, voice memos, posts and investor lists into reviewed signals and firms in the shared catalog |
-| `backfill-deal-signals` | Up to ten investor firms per batch: their deals announced in the last 90 days, one sourced signal card per deal, dry-run, filed on approval |
+**Desk** work — signal intake and deal backfills — moved to the Yellowtail team's `yt-admin` plugin
+(Yellowtail Admin, `perryjsteward/yt-admin`) in 0.14.0.
 
 The plugin ID is restored to `yt-raise` (previously `club`, then `raise`); existing Claude Code installs migrate through the marketplace rename map.
 For a manual move, install `yt-raise@yellowtail-raise` and remove `club@yellowtail`. Existing `.yt-raise/`,

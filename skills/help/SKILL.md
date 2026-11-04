@@ -108,8 +108,6 @@ Short names here; write them in full (`/yt-raise:prospect`, `/yt:follow-ups`) in
 | Change the brand | `/brand-update` | `/playbook` | the practice's website |
 | Change the process, scripts, slides or templates | `/customise-playbook` | `/playbook` | |
 | Editable .pptx and .docx, or into Drive | `/export-assets` | | |
-| Turn event notes, posts or a list into signals (desk) | `/signal-intake` | | platform admin |
-| Backfill signals from investors' recent deals (desk) | `/backfill-deal-signals` | | platform admin |
 
 **Prospects are not in Yellowtail**, so the `yt` deal skills are for clients' rounds, not for the
 practice's own selling. `/yt:portfolio-review` is every client's round side by side.

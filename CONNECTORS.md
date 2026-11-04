@@ -14,14 +14,14 @@ what this session has connected and tells you; the connection steps below are th
 | Category | Required? | Works with | Used by |
 | --- | --- | --- | --- |
 | Practice folder | **Required** | A folder opened in Claude Code or the desktop app (files: `practice.md`, `crm/*.csv`, `assets.csv`, `startups/`) | every skill; `/setup` lays it out |
-| Client projects | Optional until a client signs | Yellowtail (this plugin's `.mcp.json`) | `/onboard-client` (makes the client's project), the delivery skills, `/investor-snapshot` (reads the investor catalog), the desk's `/signal-intake` and `/backfill-deal-signals` |
+| Client projects | Optional until a client signs | Yellowtail (this plugin's `.mcp.json`) | `/onboard-client` (makes the client's project), the delivery skills, `/investor-snapshot` (reads the investor catalog), the desk's `/yt-admin:signal-intake` and `/yt-admin:backfill-deal-signals` |
 | Email | Optional | Gmail | `/setup` (your writing voice), `/qualify --inbox`, `/prospect-outreach`, `/onboard-client` (welcome email), `/client-update`, `/create-proposal`, `/create-contract` (cover email), `/tier-prospects`, `/client-health`, `/engagement-radar`, `/competitor-brief`, `/referrals` |
 | Calendar | Optional | Google Calendar | `/client-health`; through `/yt:call-prep` and `/yt:schedule-meeting` |
 | Booking links | Optional | Calendly, or Google Calendar appointment schedules (plain links) | `/setup` asks for the four links (Discovery 30m, Snapshot walkthrough 30m, Kickoff 90m, Close-out 30m) and, with Calendly, confirms the profile's **Booking links** event types with `event_types-list_event_types`); when a skill offers a founder a booking link (Discovery, Snapshot walkthrough, Kickoff, Close-out), it creates a single-use link with `scheduling_links-create_single_use_scheduling_link`, only after the card is approved |
 | Meeting notes | Optional | Otter, Fireflies, Granola, Wispr Flow, or a paste | `/create-proposal`; `/yt:call-summary` |
 | Docs | Optional | Google Drive | Uploading finished documents (a filled .docx or .pptx from `yt-raise-assets/clients/`, e.g. the questionnaire shared instead of attached) and reading a client's own documents (their deck, data room, a signed letter): `/onboard-client`, `/create-asset`, `/client-health` (what was promised), `/engagement-radar`, `/competitor-brief`, `/export-assets`. **Not where templates live**: they are the plugin's assets (`references/assets.md`) |
 | E-sign | Optional | DocuSeal, Docusign, SignNow, Jotform Sign | The engagement (the signed proposal or letter): `/create-contract` can send it for signature, after its card is approved; the signed copy is saved in `startups/<slug>/` |
-| Enrichment and outreach | Optional, advised | Hunter inside Yellowtail (email finder + verifier, Leads lists) and Hunter Campaigns or lemlist for sending; Apollo, Clay (people, emails, phones); Crunchbase (rounds) | the contact search in `/prospect`, `/research-prospect`, `/qualify`, `/referrals --log` and the desk's `/signal-intake`: find a work email, then verify it; round history |
+| Enrichment and outreach | Optional, advised | Hunter inside Yellowtail (email finder + verifier, Leads lists) and Hunter Campaigns or lemlist for sending; Apollo, Clay (people, emails, phones); Crunchbase (rounds) | the contact search in `/prospect`, `/research-prospect`, `/qualify`, `/referrals --log` and the desk's `/yt-admin:signal-intake`: find a work email, then verify it; round history |
 | Web | Optional, strongly advised | Claude's web search and fetch | `/prospect`, `/research-prospect`, `/qualify`, `/tier-prospects`, `/competitor-brief` |
 
 What a missing connector means:
@@ -53,7 +53,8 @@ The URL is your Yellowtail app's address plus the server path:
 https://www.yellowtail.club/api/mcp/admin?toolsets=catalog,tenancy,pipelines,enrichment
 ```
 
-Customers connect through `/api/mcp/admin` for now and see only the tools their account may use.
+This is **Yellowtail Admin**, the desk connector: it answers the Yellowtail team (platform admins)
+only. Customers use Yellowtail Club (`/api/mcp`) and the `yt` plugin.
 The first four groups are what a URL with no `?toolsets=` lists. If a group is missing, `whoami`
 returns a `hint` with the URL to reconnect with. No account yet: request access at
 https://www.yellowtail.club.
