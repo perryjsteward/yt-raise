@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.1 (4 Nov 2026)
+
+- `tests/mcp-tools.json` is the Yellowtail Admin connector's whole list again (the customers' tools
+  and the desk's), refreshed from the app's registries, with the desk's new research and Lemlist
+  tools; no skill changed.
+- House rules §2 (shared) names the desk's scheduled research as the fourth exception to cards.
 
 ## 0.14.0 (4 Nov 2026)
 
