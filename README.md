@@ -126,6 +126,13 @@ Claude Code, or anywhere without artifacts, the files are built locally once and
 
 ## Connector and enrichment
 
+Yellowtail Raise runs on **Yellowtail Admin**, the Yellowtail team's connector
+(`https://www.yellowtail.club/api/mcp/admin`, platform admins only), not on Yellowtail Club
+(`/api/mcp`, the customers' connector, which `yt` uses). Admin lists every Club tool plus the desk's,
+so one connector covers both the practice and its clients' rounds. Sign in with a platform admin
+account; anyone else is refused. In claude.ai or Claude Desktop, name the connector **Yellowtail
+Admin**.
+
 The plugin's `.mcp.json` points at
 `https://www.yellowtail.club/api/mcp/admin?toolsets=catalog,tenancy,pipelines,enrichment,sales`.
 The first four are what a bare URL lists. `sales` is the desk's own group and has to be named:
