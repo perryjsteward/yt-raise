@@ -32,8 +32,8 @@ Snapshot-walkthrough booking link only), then
 - **Yellowtail, for the catalog.** Connected → the 20 come from the catalog first, then the web.
   Not connected → the web alone, every row `new`, and the Snapshot and the report say the catalog
   was not searched. Never a reason to stop.
-- The **`yt` plugin**, optionally: `/yt:pitch-review` for the deck, and `/yt:create-investor` for new
-  firms. `/yt:find-investors` is **not** used, because it works on a project's interests and a
+- The **`yt` plugin**, optionally: `/yt:round pitch` for the deck, and `/yt:investors research` for new
+  firms. `/yt:investors find` is **not** used, because it works on a project's interests and a
   Snapshot has no project.
 
 ## Tools
@@ -51,7 +51,7 @@ Snapshot-walkthrough booking link only), then
 | `build_assets.py fields` / `fill` | The `snapshot-template` filled: the shareable document in the practice's brand | yes |
 | Google Drive `search_files`, `read_file_content`, `create_file` | The founder's deck or intake answers, if they shared them there; an optional upload | optional |
 | Web search and fetch | The startup itself, recent deals, firms Yellowtail lacks, partners | strongly advised |
-| `/yt:pitch-review`, `/yt:create-investor` | Deck issues; filing new firms | optional |
+| `/yt:round pitch`, `/yt:investors research` | Deck issues; filing new firms | optional |
 
 ## Steps
 
@@ -127,7 +127,7 @@ For rows 6–20, name the partner only if Yellowtail already has one who fits.
 
 ### 5. Three deck issues
 
-With a deck, run **`/yt:pitch-review`** and take its **three** most important changes, each with the
+With a deck, run **`/yt:round pitch`** and take its **three** most important changes, each with the
 slide, what's wrong and the rewrite. No deck → skip it and say so.
 
 ### 6. Draft
@@ -170,7 +170,7 @@ Practice folder · startups/heatloop/ · nothing written to Yellowtail
   "Send Snapshot" → "Snapshot walkthrough" · crm/activity.csv +1 `snapshot, Investor Snapshot saved (20 investors)`
 
 ### 2. New investors (6) — offer
-Quarry Lane, … — run /yt:create-investor on any of these to file them (each its own card)
+Quarry Lane, … — run /yt:investors research on any of these to file them (each its own card)
 ```
 
 The full Snapshot text sits below the card.
@@ -208,7 +208,7 @@ Display: document — a private, Yellowtail-branded artifact; cards inline (`${C
 - the Snapshot's files (startups/<slug>/snapshot.md and the filled HTML) and the CRM row it is on;
 - the filled document: reused, refilled or new (its artifact card shows the link; the path without
   an Artifact tool), and the Drive link, if uploaded;
-- the six new firms, with the `/yt:create-investor` offer;
+- the six new firms, with the `/yt:investors research` offer;
 - anything that couldn't be found, and what was skipped (the catalog, if Yellowtail isn't connected);
 - the files changed (`startups/heatloop/snapshot.md: new · crm/prospects.csv: 1 row · crm/activity.csv: +1`).
 
@@ -216,6 +216,6 @@ Display: document — a private, Yellowtail-branded artifact; cards inline (`${C
 
 - `/create-proposal` once the founder wants to talk terms. It can start from this Snapshot.
 - `/investor-snapshot` again to update it: the same files and the same working copy.
-- `/yt:create-investor` for the firms marked new.
+- `/yt:investors research` for the firms marked new.
 - `/onboard-client` when they sign. It reads this Snapshot from the startup's folder and offers its
   investors as deals on the round.

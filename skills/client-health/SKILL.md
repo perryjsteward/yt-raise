@@ -147,7 +147,7 @@ contact), worst first, then each amber or red client in full.
 **`--qbr`** adds the review kit: value delivered since signature (meetings won, investors in
 diligence, commits — counted from the pipeline, never rounded up), what's working and what isn't,
 open promises, the plan for the next 30 days, the asks of the founder, and an agenda. Offer it as a
-markdown document (uploaded to Drive only if asked), and the meeting through `/yt:schedule-meeting`.
+markdown document (uploaded to Drive only if asked), and the meeting through `/yt:meetings schedule`.
 
 ## Card (optional)
 
@@ -164,11 +164,11 @@ card (`create_milestone` or `update_milestone` on the client's round). On approv
 then the CRM row (written back whole, only this row changed) and the activity line
 (`practice-folder.md` § Reading and writing the files); the report ends with the files changed.
 Nothing else on the client's own round is changed here; deal fixes there go through
-`/yt:update-deal`.
+`/yt:pipeline update`.
 
 ## What comes next
 
 - `/client-update` to send the founder this week's picture — the honest version.
 - `/engagement-radar` for the commercial side (it drafts the invoice-cover and renewal emails);
-  `/yt:pipeline-review` on the client's round.
+  `/yt:pipeline review` on the client's round.
 - `/extension` when the plan end is within 4 weeks: extend or close out.

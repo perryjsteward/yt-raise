@@ -1,6 +1,6 @@
 ---
 name: close-out
-description: Yellowtail Raise — Close a Yellowtail Raise engagement when the round closes or the plan ends without an extension. Writes the close-out report by filling the closeout-template with build_assets.py, as the advisor's private artifact, refilled to the same link when the numbers change - engagement totals, the timeline from the round's milestones, the funnel, feedback themes from /yt:pass-analysis and the warm investors with their next steps - exports the round's pipeline as a CSV, and drafts the close-out email with the Close-out booking link (or a Calendly single-use link) and the testimonial and referral ask from /referrals. Reads the round from the client's Yellowtail project and the signed terms from the practice folder, logs it on the client's row in the folder's CRM and offers to remove the founders as guests; a project cannot be archived. Cards first, drafts only, writes on approval. Use for "close out Heatloop", "the Heatloop round closed, wrap it up", "they're not extending", "/close-out".
+description: Yellowtail Raise — Close a Yellowtail Raise engagement when the round closes or the plan ends without an extension. Writes the close-out report by filling the closeout-template with build_assets.py, as the advisor's private artifact, refilled to the same link when the numbers change - engagement totals, the timeline from the round's milestones, the funnel, feedback themes from /yt:round passes and the warm investors with their next steps - exports the round's pipeline as a CSV, and drafts the close-out email with the Close-out booking link (or a Calendly single-use link) and the testimonial and referral ask from /referrals. Reads the round from the client's Yellowtail project and the signed terms from the practice folder, logs it on the client's row in the folder's CRM and offers to remove the founders as guests; a project cannot be archived. Cards first, drafts only, writes on approval. Use for "close out Heatloop", "the Heatloop round closed, wrap it up", "they're not extending", "/close-out".
 argument-hint: "<client name>"
 ---
 
@@ -70,7 +70,7 @@ Every deal on the round, all statuses, every page. From those and `list_history`
   known. Plan end and extension notice that the timeline lacks → the signed proposal or letter in
   `startups/<slug>/`, labelled so.
 - **Funnel.** Count per stage reached (a deal that passed at Partner meeting counts as reaching it).
-- **Feedback themes.** Run **`/yt:pass-analysis`** on the round and take its themes, each with the
+- **Feedback themes.** Run **`/yt:round passes`** on the round and take its themes, each with the
   number of passes behind it.
 - **Warm investors.** Open deals and passes with a positive reason ("too early, come back at
   Series B"): firm, contact, what they said, and a **next step** with a date for the founder to own.

@@ -1,6 +1,6 @@
 ---
 name: prospect-outreach
-description: Yellowtail Raise — Draft a short, specific email from the advisor to a founder they want as a client — in the advisor's own voice, anchored on a dated reason to write now, leading with that signal and the free Investor Snapshot (20 matched investors), and where honest a fact from Yellowtail's investor coverage. Modes - the Sales kit's three-touch outbound sequence, a post-event follow-up the day after meeting a founder (with the Snapshot-walkthrough booking link from the profile), the recap after a discovery call, and a reply or follow-up in an existing thread. Creates Gmail drafts only, never sends, and logs the outreach in the folder's CRM (crm/activity.csv, the prospect's next step in crm/prospects.csv) on approval. This is the advisor winning a client; writing to investors is /yt:draft-outreach. Use for "write to the Heatloop founders", "draft outreach for my hot prospects", "follow up with the founders I met at the event", "reply to this founder", "follow up with Priya", "/prospect-outreach".
+description: Yellowtail Raise — Draft a short, specific email from the advisor to a founder they want as a client — in the advisor's own voice, anchored on a dated reason to write now, leading with that signal and the free Investor Snapshot (20 matched investors), and where honest a fact from Yellowtail's investor coverage. Modes - the Sales kit's three-touch outbound sequence, a post-event follow-up the day after meeting a founder (with the Snapshot-walkthrough booking link from the profile), the recap after a discovery call, and a reply or follow-up in an existing thread. Creates Gmail drafts only, never sends, and logs the outreach in the folder's CRM (crm/activity.csv, the prospect's next step in crm/prospects.csv) on approval. This is the advisor winning a client; writing to investors is /yt:outreach draft. Use for "write to the Heatloop founders", "draft outreach for my hot prospects", "follow up with the founders I met at the event", "reply to this founder", "follow up with Priya", "/prospect-outreach".
 argument-hint: "<startup or founder name> | [--stage Lead] for every prospect at a CRM stage | [--event <name>] | [--recap] | [--follow-up]"
 ---
 
@@ -11,7 +11,7 @@ something specific: the free **Investor Snapshot**, 20 investors who fit their r
 reason to approach them and a warm way in. Under 120 words, one ask, the advisor's voice.
 
 This is the practice writing to a founder to win them as a client. Writing to investors on a
-client's behalf is `/yt:draft-outreach`, in the `yt` plugin.
+client's behalf is `/yt:outreach draft`, in the `yt` plugin.
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/house-rules.md` first, then
 `${CLAUDE_PLUGIN_ROOT}/references/practice-folder.md` (the CRM files and how to read and write
@@ -150,5 +150,5 @@ on, what was skipped (Yellowtail not connected: no coverage count or signal), an
 ## What comes next
 
 - `/discovery-prep` once a call is booked; `/investor-snapshot` when the deck arrives.
-- With the `yt` plugin: `/yt:inbox-sweep` to catch replies.
+- With the `yt` plugin: `/yt:daily inbox` to catch replies.
 - `/create-proposal` after a good first call.

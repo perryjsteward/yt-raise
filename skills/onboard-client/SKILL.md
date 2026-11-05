@@ -1,6 +1,6 @@
 ---
 name: onboard-client
-description: Yellowtail Raise — Once a client has signed - the proposal or an engagement letter, signed copy in the startup's folder - move their row in the folder's CRM to Won, then start the client's round in a new project in the practice's Yellowtail workspace through the yt plugin (/yt:create-project from the startup's website, /yt:add-user to invite the founder, /yt:create-pipeline for the round) with the round's timeline from the track and kickoff date, and write the project id back to the CRM row. Then drafts the welcome email from the Delivery kit with the kickoff booking link and onboarding questionnaire, asks the founder for a few emails they wrote so outreach sounds like them (saved as a Founder voice note), and offers the Investor Snapshot's investors as deals. Yellowtail not connected - does the folder and email work and records the project as still to make. Cards first, writes on approval. Use for "Heatloop signed", "onboard Heatloop", "we won Heatloop, set them up", "/onboard-client".
+description: Yellowtail Raise — Once a client has signed - the proposal or an engagement letter, signed copy in the startup's folder - move their row in the folder's CRM to Won, then start the client's round in a new project in the practice's Yellowtail workspace through the yt plugin (/yt:setup project from the startup's website, /yt:setup user to invite the founder, /yt:pipeline create for the round) with the round's timeline from the track and kickoff date, and write the project id back to the CRM row. Then drafts the welcome email from the Delivery kit with the kickoff booking link and onboarding questionnaire, asks the founder for a few emails they wrote so outreach sounds like them (saved as a Founder voice note), and offers the Investor Snapshot's investors as deals. Yellowtail not connected - does the folder and email work and records the project as still to make. Cards first, writes on approval. Use for "Heatloop signed", "onboard Heatloop", "we won Heatloop, set them up", "/onboard-client".
 argument-hint: "<startup name>"
 ---
 
@@ -27,8 +27,8 @@ lengths, booking links, voice, the `## Yellowtail` workspace), then
 
 - **The practice folder** (`practice.md` at its root). Not there → say so and offer `/setup`; there
   is no CRM row to start from.
-- **The `yt` plugin** installed alongside this one (its `/yt:create-project`, `/yt:add-user` and
-  `/yt:create-pipeline` skills). If those skills aren't available, do steps 1–3 and 6, then print the
+- **The `yt` plugin** installed alongside this one (its `/yt:setup project`, `/yt:setup user` and
+  `/yt:pipeline create` skills). If those skills aren't available, do steps 1–3 and 6, then print the
   checklist under **Without the yt plugin** and say how to install it (`README.md`).
 - **Yellowtail is optional here.** The profile's `## Yellowtail` line says `not connected`, or
   `whoami` doesn't answer, or the user can no longer reach the workspace: do every step the folder
@@ -45,13 +45,13 @@ lengths, booking links, voice, the `## Yellowtail` workspace), then
 | `whoami`, `get_workspace` | That the user still reaches the practice's workspace, and its projects | when connected |
 | `get_project`, `set_active_project` | An existing client project, so none is made twice; open it | when connected |
 | `search_companies` | The Snapshot's firms, matched to the investor catalog, so they can be deals | when connected |
-| `list_project_members` | The founder's invite: `emailedAt` says whether Yellowtail emailed it | after `/yt:add-user` |
+| `list_project_members` | The founder's invite: `emailedAt` says whether Yellowtail emailed it | after `/yt:setup user` |
 | `list_milestones`, `create_milestone` | The round's timeline on the new pipeline | on approval |
 | `capture_note`, `update_note`, `list_project_notes` (client project) | The **Founder voice** note | when the founder's emails arrive |
 | `build_assets.py fill onboarding-questionnaire` | The questionnaire as a .docx to attach | yes, for the welcome email |
 | Gmail `create_draft` | The welcome email | optional — paste-ready text without it |
 | Google Drive `create_file`, `share_file` | The questionnaire uploaded and shared, when the advisor prefers Drive | optional |
-| The `yt` plugin's skills | Project (`create_project` in the practice's workspace), user, pipeline, the Snapshot's investors as deals (`/yt:add-to-pipeline`) | when connected |
+| The `yt` plugin's skills | Project (`create_project` in the practice's workspace), user, pipeline, the Snapshot's investors as deals (`/yt:pipeline add`) | when connected |
 
 ## Steps
 
@@ -125,7 +125,7 @@ makes none), so the client's project is made here, now that they have signed.
    practice's workspace, `get_project` and look for the startup's domain (`heatloop.io`, without
    `www.` or a path) in its description, then a project whose name matches the startup's. Found
    one → reuse it, and the next card says so in its first line: `Using the existing project
-   "Heatloop" (Northbank Advisory)`. Two candidates → ask which. None → `/yt:create-project` as
+   "Heatloop" (Northbank Advisory)`. Two candidates → ask which. None → `/yt:setup project` as
    below.
 
 ### 5. Start the round in the client's project, in sequence
@@ -133,14 +133,14 @@ makes none), so the client's project is made here, now that they have signed.
 Run each `yt` skill in turn, passing what step 3 gathered, and wait for its own card and approval
 before starting the next. Each keeps its own rules; this skill only feeds it.
 
-1. **The client's project.** With an existing project, skip `/yt:create-project`; offer only its
+1. **The client's project.** With an existing project, skip `/yt:setup project`; offer only its
    **Make active** line (`set_active_project`) on a one-line card that names the reused project.
-   Otherwise **`/yt:create-project <website URL>`** in the **practice's workspace** (the profile's
+   Otherwise **`/yt:setup project <website URL>`** in the **practice's workspace** (the profile's
    `## Yellowtail` line; it calls `create_project` there). Pass the handover's stage, sector and
    geography as the starting point for interests, and its description, and ask for its **Make
    active** line on the card, so the app and every later `/yt:` command open on the client. Note
    the project id.
-2. **`/yt:add-user`** — the founder (and co-founders, if the advisor says) to the client's project,
+2. **`/yt:setup user`** — the founder (and co-founders, if the advisor says) to the client's project,
    normally as a guest. Their email from the CRM row; an `unverified` email is shown as such, and
    the advisor confirms it before the invite is made. **Yellowtail emails the invite itself** (when
    email delivery is on): after the invite, check its `emailedAt` (`list_project_members` shows
@@ -148,13 +148,13 @@ before starting the next. Each keeps its own rules; this skill only feeds it.
    while the email is queued, so read it again before the welcome email; still empty → the invite
    was not emailed (delivery off, or it failed): give the `/invite?token=` link to share by hand,
    or put it in the welcome email.
-3. **`/yt:create-pipeline`** — the round, **a new pipeline in the client's project**: name ("Series
+3. **`/yt:pipeline create`** — the round, **a new pipeline in the client's project**: name ("Series
    A 2027"), `target` and `currency` from the signed document (whole units of the round's own
    currency; never converted), status `planning` unless outreach has started, and the **fundraising
    stage set** (Researching → Contacted → First meeting → Partner meeting → Due diligence → Term
    sheet → Committed → Passed) by default; the defaults only if the advisor asks.
 4. **The round's timeline** (this skill's own card, on the pipeline just made). Read
-   `list_milestones { pipelineId }` first (`/yt:create-pipeline` may have written some); propose
+   `list_milestones { pipelineId }` first (`/yt:pipeline create` may have written some); propose
    only the missing ones, on one card, dated from the **kickoff** and the track's phases in the
    profile's **Services** line:
 
@@ -178,18 +178,18 @@ before starting the next. Each keeps its own rules; this skill only feeds it.
    `/kickoff-prep` will write the timeline once the kickoff is booked. On approval, one
    `create_milestone { pipelineId, milestone: { key, dueOn } }` per line.
 5. **The Snapshot's investors** (only when step 4 found a Snapshot). One card offering to put its 20
-   firms on the new round as deals at the **first stage**, through `/yt:add-to-pipeline`:
+   firms on the new round as deals at the **first stage**, through `/yt:pipeline add`:
 
    ```
    ### 5. Snapshot investors → "Series A 2027"
    Project "Heatloop" (Northbank Advisory) · stage Researching
    - 17 deals · the Snapshot's firms found in Yellowtail, primary contact as the Snapshot named
-   - 3 not in Yellowtail · Quarry Lane, … — file with /yt:create-investor first, or skip
+   - 3 not in Yellowtail · Quarry Lane, … — file with /yt:investors research first, or skip
    - Skipped · existing backers named by the founder (warm-intro sources, not targets)
    ```
 
    A Snapshot investor with no `companyId` was never filed and can't be a deal (a deal needs one):
-   list it and offer `/yt:create-investor`. The Snapshot file itself is not changed. The advisor
+   list it and offer `/yt:investors research`. The Snapshot file itself is not changed. The advisor
    may approve, trim (`5: drop Kiln, Halcyon`) or reject the card.
 
 If one step is rejected or fails, stop the sequence there, say what exists so far, and offer the
@@ -260,7 +260,7 @@ Founder voice: Priya Shah
 
 `list_project_notes` on the client's project with `q: "Founder voice"` first: none →
 `capture_note({ projectId, note: { body } })`; one exists → `update_note` with the whole new body.
-`/yt:draft-outreach` reads this note when it drafts from the founder, and **the first outreach batch
+`/yt:outreach draft` reads this note when it drafts from the founder, and **the first outreach batch
 goes to the founder for approval before anything is sent**: say so in the output. No project yet →
 the same text goes in `startups/<slug>/notes.md` under `## Founder voice`, and the run that makes
 the project offers to copy it into the note.
@@ -320,6 +320,6 @@ crm/activity.csv: +4`).
 ## What comes next
 
 - `/kickoff-prep` for the kickoff pack and deck.
-- `/yt:round-strategy` to plan the raise with the founder; `/yt:find-investors` for more firms
+- `/yt:round strategy` to plan the raise with the founder; `/yt:investors find` for more firms
   than the Snapshot's 20 (or a first list, if there was no Snapshot).
-- `/yt:draft-outreach` for the first batch, in the founder's voice, for their approval.
+- `/yt:outreach draft` for the first batch, in the founder's voice, for their approval.

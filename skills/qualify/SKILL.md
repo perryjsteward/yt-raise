@@ -141,4 +141,4 @@ replies to send), what was skipped (Yellowtail not connected: catalog checks), a
 - `/prospect-outreach` for pursue and decline replies.
 - `/research-prospect` for a pursue lead, or `/discovery-prep` before the call (the brief plus the
   discovery guide).
-- With the `yt` plugin: `/yt:schedule-meeting` to book the call.
+- With the `yt` plugin: `/yt:meetings schedule` to book the call.

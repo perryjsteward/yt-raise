@@ -16,9 +16,9 @@ what this session has connected and tells you; the connection steps below are th
 | Practice folder | **Required** | A folder opened in Claude Code or the desktop app (files: `practice.md`, `crm/*.csv`, `assets.csv`, `startups/`) | every skill; `/setup` lays it out |
 | Client projects | Optional until a client signs | Yellowtail (this plugin's `.mcp.json`) | `/onboard-client` (makes the client's project), the delivery skills, `/investor-snapshot` (reads the investor catalog), the desk's `/yt-admin:signal-intake` and `/yt-admin:backfill-deal-signals` |
 | Email | Optional | Gmail | `/setup` (your writing voice), `/qualify --inbox`, `/prospect-outreach`, `/onboard-client` (welcome email), `/client-update`, `/create-proposal`, `/create-contract` (cover email), `/tier-prospects`, `/client-health`, `/engagement-radar`, `/competitor-brief`, `/referrals` |
-| Calendar | Optional | Google Calendar | `/client-health`; through `/yt:call-prep` and `/yt:schedule-meeting` |
+| Calendar | Optional | Google Calendar | `/client-health`; through `/yt:meetings prep` and `/yt:meetings schedule` |
 | Booking links | Optional | Calendly, or Google Calendar appointment schedules (plain links) | `/setup` asks for the four links (Discovery 30m, Snapshot walkthrough 30m, Kickoff 90m, Close-out 30m) and, with Calendly, confirms the profile's **Booking links** event types with `event_types-list_event_types`); when a skill offers a founder a booking link (Discovery, Snapshot walkthrough, Kickoff, Close-out), it creates a single-use link with `scheduling_links-create_single_use_scheduling_link`, only after the card is approved |
-| Meeting notes | Optional | Otter, Fireflies, Granola, Wispr Flow, or a paste | `/create-proposal`; `/yt:call-summary` |
+| Meeting notes | Optional | Otter, Fireflies, Granola, Wispr Flow, or a paste | `/create-proposal`; `/yt:meetings summary` |
 | Docs | Optional | Google Drive | Uploading finished documents (a filled .docx or .pptx from `yt-raise-assets/clients/`, e.g. the questionnaire shared instead of attached) and reading a client's own documents (their deck, data room, a signed letter): `/onboard-client`, `/create-asset`, `/client-health` (what was promised), `/engagement-radar`, `/competitor-brief`, `/export-assets`. **Not where templates live**: they are the plugin's assets (`references/assets.md`) |
 | E-sign | Optional | DocuSeal, Docusign, SignNow, Jotform Sign | The engagement (the signed proposal or letter): `/create-contract` can send it for signature, after its card is approved; the signed copy is saved in `startups/<slug>/` |
 | Enrichment and outreach | Optional, advised | Hunter inside Yellowtail (email finder + verifier, Leads lists) and Hunter Campaigns or lemlist for sending; Apollo, Clay (people, emails, phones); Crunchbase (rounds) | the contact search in `/prospect`, `/research-prospect`, `/qualify`, `/referrals --log` and the desk's `/yt-admin:signal-intake`: find a work email, then verify it; round history |
@@ -33,7 +33,7 @@ What a missing connector means:
 - **No e-sign connector**: `/create-contract` gives you the proposal or letter (its PDF export, or a
   .docx on request) to send through your own tool; save the signed copy back in the startup's folder.
 - **No Calendly**: the booking links are the ones in your Yellowtail Raise profile (Google appointment pages
-  or any link), or the meeting goes through `/yt:schedule-meeting`.
+  or any link), or the meeting goes through `/yt:meetings schedule`.
 - **No meeting notes**: paste or upload the notes. Nothing is written from a meeting's title alone.
 - **No enrichment**: emails come from the company's site, a published address, or a pattern
   evidenced by a published address at the same domain, all marked unverified. With Hunter (or

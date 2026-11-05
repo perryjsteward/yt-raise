@@ -13,7 +13,7 @@ pass, with the reason when there is one. This skill builds it from Yellowtail so
 edits, never assembles.
 
 This is the practice's skill: the advisor reporting to a client whose round they run. A founder
-running their own raise uses `/yt:weekly-wrap` instead.
+running their own raise uses `/yt:daily weekly` instead.
 
 The round lives in **the client's project in Yellowtail** (its pipeline, deals, timeline and notes);
 the engagement lives in **the practice folder** (`practice-folder.md`): the client's row in
@@ -116,7 +116,7 @@ engagement (a founder running their own round) → no plan line; start at the nu
      the same firm.
    - **Passes**: `status_changed` to lost in the window, each with the reason its comment gives
      ("too early: wants paying customers"), or "no reason given".
-6. **Call analysis**, from this week's call summaries: the deal comments `/yt:call-summary` wrote in
+6. **Call analysis**, from this week's call summaries: the deal comments `/yt:meetings summary` wrote in
    the window and project notes in the window (`list_project_notes`, newest first, kept to the
    window). Three short lists, each line citing its call: **What landed** (what investors responded
    to), **What to improve** (objections that recurred, answers that were weak), **What to prep
@@ -198,7 +198,7 @@ is logged in the practice folder, not in Yellowtail: end with the files changed
 
 ## What comes next
 
-- `/yt:pipeline-review` for the full diagnosis behind the numbers.
+- `/yt:pipeline review` for the full diagnosis behind the numbers.
 - `/extension` when the renewal heads-up is in the report.
-- `/yt:update-deal` for anything the report showed is out of date; `/client-health` for the
+- `/yt:pipeline update` for anything the report showed is out of date; `/client-health` for the
   engagement as a whole.

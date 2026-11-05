@@ -130,4 +130,4 @@ proposed, round outcomes not read), then follow-ups and the files changed
 ## What comes next
 
 - `/qualify` for a referred lead; `/prospect-outreach` once qualified.
-- `/yt:follow-ups` in two weeks for asks that got no answer.
+- `/yt:daily follow-ups` in two weeks for asks that got no answer.

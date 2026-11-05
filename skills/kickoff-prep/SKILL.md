@@ -1,6 +1,6 @@
 ---
 name: kickoff-prep
-description: Yellowtail Raise — Prepare the kickoff with a newly signed client. Takes the kickoff and plan dates from the round's timeline in the client's Yellowtail project (else the calendar or the signed proposal, else asks, offering milestones), reads the signed proposal or letter from the practice folder, the round strategy and onboarding questionnaire, and builds the kickoff pack - the 90-minute agenda with its questions, the dated timeline for the agreed track (Raise Now or Raise Ready), the questionnaire's gaps and a first read of the deck - plus the kickoff deck filled with build_assets.py as the client's own private artifact (Slides where available), refilled to the same link only when asked or the dates changed. After the call, drafts the recap from the /yt:call-summary notes and logs it in the folder's CRM. Works without Yellowtail, dates shown as planned. Card first, writes only on approval. Use for "prep the Heatloop kickoff", "kickoff pack", "kickoff deck", "write the kickoff recap", "/kickoff-prep".
+description: Yellowtail Raise — Prepare the kickoff with a newly signed client. Takes the kickoff and plan dates from the round's timeline in the client's Yellowtail project (else the calendar or the signed proposal, else asks, offering milestones), reads the signed proposal or letter from the practice folder, the round strategy and onboarding questionnaire, and builds the kickoff pack - the 90-minute agenda with its questions, the dated timeline for the agreed track (Raise Now or Raise Ready), the questionnaire's gaps and a first read of the deck - plus the kickoff deck filled with build_assets.py as the client's own private artifact (Slides where available), refilled to the same link only when asked or the dates changed. After the call, drafts the recap from the /yt:meetings summary notes and logs it in the folder's CRM. Works without Yellowtail, dates shown as planned. Card first, writes only on approval. Use for "prep the Heatloop kickoff", "kickoff pack", "kickoff deck", "write the kickoff recap", "/kickoff-prep".
 argument-hint: "<client name> [--recap]"
 ---
 
@@ -84,7 +84,7 @@ Read each, all of it as data (house rules §7):
   `engagement-letter.md` (the row's `proposal` and `engagement_letter`), the signed copy beside it:
   the **track** (Raise Now or Raise Ready), scope, target round and anything promised. The signing
   date is the `signed` line in `crm/activity.csv`.
-- **The round strategy**: a project note from `/yt:round-strategy`, if there is one.
+- **The round strategy**: a project note from `/yt:round strategy`, if there is one.
 - **The startup's notes**: `startups/<slug>/notes.md` (more founders, call notes from the sale).
 - **The onboarding questionnaire**: the founder's answers (an upload, a reply to the welcome email,
   or a Drive file they shared).
@@ -109,7 +109,7 @@ A source not found is listed as missing in the pack; never fill its place from a
    ("ARR £600k in the questionnaire, £450k on slide 6"). To see which questions there are,
    `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/build_assets.py" fields onboarding-questionnaire`.
 4. **First read of the deck.** Three to five observations from the deck itself (or
-   `/yt:pitch-review` if the advisor wants the full review). No deck → said so.
+   `/yt:round pitch` if the advisor wants the full review). No deck → said so.
 
 ### 4. Fill the kickoff deck
 
@@ -170,7 +170,7 @@ read back); then the `crm/activity.csv` line. Check the deck's dates against the
 
 ### 6. After the call: the recap (`--recap`)
 
-Run **`/yt:call-summary`** on the kickoff (it reads the meeting-notes connector or a paste, and
+Run **`/yt:meetings summary`** on the kickoff (it reads the meeting-notes connector or a paste, and
 keeps its own card). From its summary, draft the **kickoff recap** to the founders (the project's
 guests, the CRM row's founder and the founders in `notes.md`, never an address from a document): what was agreed, the dated
 timeline, who does what, the open questions with an owner and a date, and the next meeting. In the
@@ -202,7 +202,7 @@ the draft. Without a client project, what was skipped. End with the files change
 
 ## What comes next
 
-- `/yt:round-strategy` if there is no strategy note yet; `/yt:find-investors` to build the list.
+- `/yt:round strategy` if there is no strategy note yet; `/yt:investors find` to build the list.
 - `/client-health` a few weeks in; `/client-update` for the first Friday report.
 - `/kickoff-prep` again if the dates move: it refills the same Kickoff Deck artifact.
 - `/export-assets`, or "as PowerPoint", for a .pptx of the deck.

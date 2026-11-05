@@ -26,7 +26,7 @@ The skills refer to commands by their short name (`/prospect`). Claude Code show
 plugin's name in front: `/yt-raise:prospect`. Both plugins have a `/setup`; in these
 skills it means this plugin's (`/yt-raise:setup`), and the other is `/yt:setup`.
 Outreach to founders you want as clients is `/prospect-outreach` here; outreach to investors is
-`/yt:draft-outreach`. The weekly report to a client founder is `/client-update` here (it moved from
+`/yt:outreach draft`. The weekly report to a client founder is `/client-update` here (it moved from
 `yt` in 0.7.0).
 
 | Command | Does |
@@ -42,7 +42,7 @@ Outreach to founders you want as clients is `/prospect-outreach` here; outreach 
 | `create-proposal` | The engagement proposal for one track, filled from the plugin's proposal template, fixed fee and instalments only from your profile. Asks every missing input first, fills a Word document in the startup folder, and updates the CRM on approval; send for signature through Google Docs eSignature or your signing tool |
 | `create-contract` | Checks the signed proposal, saves the signed PDF in the startup folder and updates the CRM: that is the engagement. Only when a client wants a separate letter, fills the engagement letter template as a .docx, clauses verbatim, every blank listed, marked DRAFT pending lawyer review; not legal advice |
 | `create-asset` | Credentials one-pager, case study or tailored capabilities deck, from facts you've stated |
-| `onboard-client` | On signature: mark the practice CRM row Won, then `/yt:create-project`, `/yt:add-user` (Yellowtail emails the invite), `/yt:create-pipeline` with the round's Timeline and the Snapshot's investors as deals, and the welcome email with the onboarding questionnaire attached and the founder-voice ask |
+| `onboard-client` | On signature: mark the practice CRM row Won, then `/yt:setup project`, `/yt:setup user` (Yellowtail emails the invite), `/yt:pipeline create` with the round's Timeline and the Snapshot's investors as deals, and the welcome email with the onboarding questionnaire attached and the founder-voice ask |
 | `kickoff-prep` | The kickoff pack: 90-minute agenda, the timeline from the round's milestones, questionnaire gaps, deck first read, and the kickoff deck filled for the client (.pptx and HTML); `--recap` drafts the recap email |
 | `client-update` | The Friday report to the client founder: where the plan stands on the round's Timeline, the week's numbers, call analysis, next week and what you need; the renewal heads-up near plan end; a Gmail draft |
 | `extension` | When a plan is ending (dates from the round's Timeline): the Friday-report heads-up, the decision email and the month plan; the Extension addendum filled as a .docx if price or scope changes |
@@ -81,8 +81,8 @@ Add this private GitHub repository as its own marketplace (see [INSTALL.md](INST
 ```
 
 **Install `yt@yellowtail-club` separately when you need client rounds.** `onboard-client` hands each signed
-client over to it: the client's round runs in their Yellowtail project with `/yt:call-prep`,
-`/yt:call-summary`, `/yt:inbox-sweep`, `/yt:pipeline-review` and the rest. Prospective clients are
+client over to it: the client's round runs in their Yellowtail project with `/yt:meetings prep`,
+`/yt:meetings summary`, `/yt:daily inbox`, `/yt:pipeline review` and the rest. Prospective clients are
 not in Yellowtail, so the practice's own selling stays with this plugin's skills and the folder's CRM
 (`crm/prospects.csv`): `/qualify` and `/tier-prospects` for where each stands, `/prospect-outreach`
 for the next email, `/competitor-brief` for a founder's pushback.

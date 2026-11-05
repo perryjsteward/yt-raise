@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0 (5 Nov 2026)
+
+- **`yt`'s commands are nine areas with actions** (`yt` 0.12.0): every `/yt:` command named here
+  is the new one (`/yt:investors find`, `/yt:pipeline add`, `/yt:meetings summary`, …). The
+  marker `Auto-filed by /find-investors, unreviewed` is unchanged.
+- House rules and display guidance synced with `yt` 0.12.0 (byte-identical across the three
+  plugins); house rules §2 names `/yt-admin:signals scan`.
+
 ## 0.14.1 (4 Nov 2026)
 
 - `tests/mcp-tools.json` is the Yellowtail Admin connector's whole list again (the customers' tools

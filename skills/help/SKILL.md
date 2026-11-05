@@ -79,7 +79,7 @@ find something out.
 
 ## The usual routes
 
-Short names here; write them in full (`/yt-raise:prospect`, `/yt:follow-ups`) in the answer.
+Short names here; write them in full (`/yt-raise:prospect`, `/yt:daily follow-ups`) in the answer.
 
 | The user wants to… | Best | Then | Needs first |
 | --- | --- | --- | --- |
@@ -88,16 +88,16 @@ Short names here; write them in full (`/yt-raise:prospect`, `/yt:follow-ups`) in
 | Look properly at one startup | `/research-prospect` | `/qualify` or `/prospect-outreach` | |
 | Decide what to do with inbound leads | `/qualify` | `/discovery-prep` | the profile |
 | Re-rank the whole book | `/tier-prospects` | `/prospect-outreach` | the profile |
-| Write to a founder we want as a client | `/prospect-outreach` | `/yt:schedule-meeting` | Gmail for drafts |
+| Write to a founder we want as a client | `/prospect-outreach` | `/yt:meetings schedule` | Gmail for drafts |
 | Get ready for a discovery call | `/discovery-prep` | `/investor-snapshot` | the startup's CRM row helps |
 | Send the free Investor Snapshot | `/investor-snapshot` | `/create-proposal` | Yellowtail for the investor catalog |
-| Answer "why you and not X" | `/competitor-brief` (`/yt:handle-objection` for one reply) | | |
+| Answer "why you and not X" | `/competitor-brief` (`/yt:outreach objection` for one reply) | | |
 | A one-pager, case study or tailored deck | `/create-asset` | | the profile |
 | Write and send the proposal (from the Proposal Template) | `/create-proposal` | `/create-contract` once accepted | the profile's fees |
 | Get it signed, or a separate engagement letter | `/create-contract` | `/onboard-client` | a proposal |
 | They signed: set the client up | `/onboard-client` | `/kickoff-prep` | a signed proposal or letter; Yellowtail for the client's project |
 | Prepare the kickoff, or the recap after it | `/kickoff-prep` (`--recap` after) | the client's round on `yt` | an onboarded client |
-| Run the client's round day to day | `/yt:daily-briefing`, `/yt:find-investors`, `/yt:follow-ups` … | `/yt:help` for the rest | the client's project |
+| Run the client's round day to day | `/yt:daily briefing`, `/yt:investors find`, `/yt:daily follow-ups` … | `/yt:help` for the rest | the client's project |
 | The Friday report to the founder | `/client-update` | | the client's round |
 | Is an engagement healthy | `/client-health` (`--qbr` for a review) | `/client-update` | |
 | Invoices, plan ends, notice dates | `/engagement-radar` | `/extension` | signed engagements |
@@ -110,7 +110,7 @@ Short names here; write them in full (`/yt-raise:prospect`, `/yt:follow-ups`) in
 | Editable .pptx and .docx, or into Drive | `/export-assets` | | |
 
 **Prospects are not in Yellowtail**, so the `yt` deal skills are for clients' rounds, not for the
-practice's own selling. `/yt:portfolio-review` is every client's round side by side.
+practice's own selling. `/yt:round portfolio` is every client's round side by side.
 
 ## When something has gone wrong
 
