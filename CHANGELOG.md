@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.2 (15 Nov 2026)
+
+- House rules synced with `yt-admin` 0.5.0: §2 names the desk's unattended order run
+  (`/yt-admin:fulfil-orders --deliver`) as the fifth thing that files without a card, and says
+  exactly what it may file. Nothing else changes for this plugin.
+
 ## 0.15.1 (15 Nov 2026)
 
 - House rules synced with `yt` 0.12.1: §12 says customers on Yellowtail Club never create tags
