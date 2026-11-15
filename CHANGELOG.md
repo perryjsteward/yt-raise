@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.3 (15 Nov 2026)
+
+- House rules synced with `yt-admin` 0.6.0: §2's fifth exception is an order's review sheet: the
+  desk's order runs research into a spreadsheet a person approves, and only approved rows are filed.
+  Nothing else changes for this plugin.
+
 ## 0.15.2 (15 Nov 2026)
 
 - House rules synced with `yt-admin` 0.5.0: §2 names the desk's unattended order run
