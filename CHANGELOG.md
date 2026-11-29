@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.4 (29 Nov 2026)
+
+- House rules synced with `yt-admin` 0.7.0, and the shared `references/contact-research.md`
+  added: the contact pass is a gate on filing any new firm or person (§5). This plugin files through
+  `/yt:investors research`, so nothing else changes here.
+
 ## 0.15.3 (15 Nov 2026)
 
 - House rules synced with `yt-admin` 0.6.0: §2's fifth exception is an order's review sheet: the
