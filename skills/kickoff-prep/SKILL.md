@@ -38,6 +38,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/house-rules.md` first, then
 | `list_milestones` | The round's timeline: kickoff, launch, outreach start, calls start, plan end, extension notice | when connected |
 | `create_milestone`, `update_milestone` | A missing date, or the kickoff once booked | on approval |
 | `list_project_notes` (client project) | The round strategy, call notes, the Founder voice note | optional |
+| `search_companies`, `list_co_investors`, `list_portfolio` | The syndicate around the likely lead and the founder's backers, for the list approach's warm paths; read only | optional |
 | `build_assets.py fields` / `fill` | The `kickoff-deck` filled for this client (a Slides artifact or the HTML viewer); the `onboarding-questionnaire` gaps | yes |
 | Google Drive `search_files`, `read_file_content`, `create_file` | The founder's questionnaire, deck or data room; optional upload of the pack | optional |
 | Calendar `search_events` | The kickoff meeting, when the timeline has no kickoff | optional |
@@ -129,6 +130,11 @@ approach, roles, outreach setup, reporting, next steps). Fill them for this clie
 - **Timeline** (or **timeline-ready** for Raise Ready): the real dates from the timeline, each
   milestone and phase; never a date that isn't on the timeline or the approved card.
 - **List approach**: how the list is built (the Snapshot's firms, tiers, exclusions, warm paths).
+  Warm paths and the syndicate come from Yellowtail where it has them: `list_co_investors` on the
+  likely lead and on each existing backer (`search_companies` to find them) names the firms that
+  invest alongside them, with shared companies and the last date together, and `list_portfolio`
+  says what the lead has backed. A fact, never a promised introduction; `upgrade_required` → leave
+  it to the Snapshot's warm paths and say so.
 - **Roles**: the practice's and the founder's, from the signed proposal's scope.
 - **Outreach setup**: the sending inbox, the first batch date (`outreach_start`), the founder's
   approval of the first batch.

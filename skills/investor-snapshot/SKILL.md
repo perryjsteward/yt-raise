@@ -48,6 +48,8 @@ Snapshot-walkthrough booking link only), then
 | `list_tags` | Stage, industry and geography tag ids for the startup's round | if connected |
 | `list_companies`, `search_companies`, `get_company` | Investors in the catalog, by tags; each firm "in Yellowtail" or "new" | if connected |
 | `search_signals`, `list_people` | Recent deals and signals per firm; partners already on file | if connected |
+| `list_portfolio` | Each candidate's recorded rounds: the startups it backed (industry, geography), round types, dates, whether it led. Fit evidence | if connected |
+| `list_co_investors` | Firms that back the same startups as a firm (`sharedCompanies`, `sameRounds`, `leadRounds`, `lastTogetherOn`): the syndicate around the likely lead, and warm paths from the founder's backers | if connected |
 | `build_assets.py fields` / `fill` | The `snapshot-template` filled: the shareable document in the practice's brand | yes |
 | Google Drive `search_files`, `read_file_content`, `create_file` | The founder's deck or intake answers, if they shared them there; an optional upload | optional |
 | Web search and fetch | The startup itself, recent deals, firms Yellowtail lacks, partners | strongly advised |
@@ -99,7 +101,21 @@ tag that doesn't exist is not invented.
    so say the catalog part may be narrower.
 2. **Signals.** `search_signals` for the same industry and stage tags over the last 120 days. A firm
    with a positive recent signal moves up.
-3. **Then the web**, for firms Yellowtail is missing.
+3. **Portfolios.** `list_portfolio { companyId }` for the best ~40 catalog candidates: what each has
+   actually backed, not only what it says it backs. Startups like this one (its industry,
+   geography and stage), how recent, and whether the firm led are the strongest catalog evidence,
+   and a recorded round is a dated deal for the row ("led 3 UK climate-software seeds since Jan
+   2025, latest Gridly, Jun 2026 (Yellowtail)"). A portfolio company that competes with the startup
+   is a conflict and rules the firm out. An empty portfolio is not filled yet, never "no deals":
+   fall back to signals and the web. Cheques are rarely published; never work one out.
+4. **The syndicate.** `list_co_investors { companyId }` for the likely lead (the best lead-capable
+   row, or a lead the founder is already talking to) and for each existing backer in the catalog.
+   Firms that co-invest with them, above all in the same round (`sameRounds`) and recently
+   (`lastTogetherOn`), are candidates to score like any other, and a tie is an evidence line
+   ("co-invests with Kiln, the founder's backer: 3 shared companies, 2 same rounds, last Mar 2026").
+   Co-investment never makes a firm fit on its own. `upgrade_required` (a connection without the
+   full account) → say so once in the report and go on without it.
+5. **Then the web**, for firms Yellowtail is missing.
 
 Rank on evidence, not tag overlap:
 - **Bands:** Strong, then Good, then Possible only to reach 20. Never a Poor row, and never a firm
@@ -119,8 +135,11 @@ Rank on evidence, not tag overlap:
 For the five best rows:
 1. `list_people` with that firm's `companyId` shows the partners already on file.
 2. Otherwise research the partner who leads this kind of deal.
-3. Keep the **warm path**: a shared investor, a backer who co-invested with them, a mutual from the
-   founder's network, or `cold` when there is none.
+3. Keep the **warm path**: a shared investor, a backer who co-invested with them (from
+   `list_co_investors` on the backer, with the shared companies and the last date together, or a
+   cited source), a mutual from the founder's network, or `cold` when there is none. A path is a
+   fact ("Kiln and Northwind were in Gridly's seed together, Jun 2026"); whether the backer will
+   make the introduction is a question for the founder.
 
 Keep the name and title only, never contact details. A Snapshot is something we hand a founder.
 For rows 6–20, name the partner only if Yellowtail already has one who fits.
@@ -144,7 +163,8 @@ Write it in the profile's voice, in this order:
    - **recent signal or deal** (what, date, source);
    - **partner to approach** and **warm path**;
    - `in Yellowtail` or `new`.
-3. **Warm-intro sources.** The existing backers, each with the targets they co-invested with or know.
+3. **Warm-intro sources.** The existing backers, each with the targets among the 20 they
+   co-invested with (`list_co_investors`: shared companies, same rounds, last date) or know.
 4. **Three deck issues.** Slide, issue and suggested rewrite.
 5. **What happens next.** What Yellowtail Raise would do with this list, and the next step (a call with the
    advisor). No fee and no promise of investment.

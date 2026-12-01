@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.16.0 (1 Dec 2026)
+
+- **Portfolios and co-investors** (the app's 1 Dec 2026 plan). Yellowtail now records funding rounds,
+  so every investor firm has a Portfolio and Co-investors. Four new read tools in
+  `tests/mcp-tools.json`: `list_portfolio`, `list_co_investors`, `list_funding_rounds`,
+  `get_funding_round`. This plugin only reads them; rounds are the desk's to file.
+- `/investor-snapshot` reads each catalog candidate's portfolio as fit evidence (what it has backed,
+  how recently, whether it led; an empty one is not filled yet, never "no deals"), and maps the
+  syndicate with `list_co_investors` around the likely lead and the founder's backers: co-investors
+  become candidates scored like any other, and the warm paths and warm-intro sources cite the shared
+  companies and the last date together. `upgrade_required` is said once and the Snapshot goes on.
+- `/kickoff-prep`: the deck's list approach draws its warm paths and syndicate from the same reads.
+
 ## 0.15.4 (29 Nov 2026)
 
 - House rules synced with `yt-admin` 0.7.0, and the shared `references/contact-research.md`
